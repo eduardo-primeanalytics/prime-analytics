@@ -49,7 +49,9 @@ python3 -m http.server 8000 --directory website
 
 ## Site sections (in order)
 
-Nav → Hero → proof strip → **Tool stack marquee** → **Challenges/business questions** → Services → fit guidance → **Revenue Data Blueprint** → How We Work → risk reduction → About/founders → **FAQ** → Contact → Footer.
+Nav → Hero → **Pipeline schematic** → proof strip → **Tool stack marquee** → **Challenges (problem → solution)** → How We Work → **Payment options** → About/founders → **"Not sure where to start?" CTA** → **FAQ** → Footer.
+
+The hero is a single centered column of text with no eyebrow line above the H1. It used to be a two-column grid with an SVG schematic beside it; that schematic now sits full width below the hero, which is what lets the H1 run to `clamp(2.6rem, 6.6vw, 4.6rem)`. The H1 has a deliberate `<br>` so it reads as two lines, "Target the right problems," / "Find the best solutions."
 
 The tool stack used to be a static list of names sitting low on the page, between risk reduction and About. It is now an auto-scrolling marquee of official vendor logos directly under the proof strip, so the technical credibility lands above the fold on most screens.
 
@@ -62,6 +64,51 @@ Four things about it are easy to break:
 
 Motion is paused on hover and focus, and `prefers-reduced-motion: reduce` replaces the animation with a manually scrollable row.
 
+### Pipeline schematic
+
+The signature graphic directly under the hero, headed "Turn your data into decisions." It keeps the look of the original hero SVG (white pills, dashed animated cobalt flows) but runs left to right: three sources (`marketing_spend`, `web_events`, `crm_deals`) converge on one `snowflake / bigquery` warehouse, which fans out to three analysis pills (in Title Case: "Conversion Rate, ROI, LTV", "Sessions, Activation, Drop-Off", "Win Rate, Sales Cycle, Closed Revenue"), each feeding its own outcome pill: "Spend to grow", "Engage your users", "Close more deals".
+
+- **Pills hold titles only.** An intermediate draft was an HTML grid with a Modeling column, a fourth `all_sources` row (semantic layer, AI-driven metrics), and a sub-line in every cell. The owners rejected it as too heavy. Keep each pill to one short line; the SVG text does not wrap.
+- **There are two drawings of the same diagram.** `.sc-wide` (viewBox 1100×210) shows above 720px; `.sc-tall` (340×520, sources across the top, analysis/outcome pairs stacked down a left rail) shows below it. Scaling the wide one onto a phone would shrink the text to unreadable. Any copy change has to be made in both, and in the `aria-label` on `.schematic`, which is what a screen reader announces (both SVGs are `aria-hidden`).
+- **Pill widths are sized to the text by hand.** The longest analysis title, "Win rate, sales cycle, closed revenue", fills a 300-unit pill on desktop and a 312-unit pill on mobile. On mobile the three source pills are 108 units wide with 11px text so `marketing_spend` fits. Longer copy needs wider pills and moved flows.
+
+### Challenges, and what replaced Services and fit guidance
+
+"Which problem sounds familiar?" is centered and pairs each problem (light red pill, left) with the project that solves it (green pill, right), with an optional duration badge (`.dur`). On phones each pair stacks with a down arrow. The green is `#15803D` rather than a brighter green so the white text stays readable.
+
+The Services cards ("Marketing attribution, data infrastructure & analytics consulting") and the "Is the Blueprint the right starting point?" fit panels were removed in December 2026 by owner decision. Two things went with them that are easy to lose track of:
+
+- **The homepage link to `/marketing-attribution-consulting`.** That page is the site's focused SEO entry page and needs an internal link from the homepage. The attribution solution pill is now that link (`a.sol`, same `attribution_landing_click` event). Keep a link to the page somewhere on the homepage if that pill changes.
+- **The "smallest system that reliably solves the problem / we will say if a Google Sheet is enough" principle box.** The challenges subtitle still says the answer may be a spreadsheet, but the longer statement is gone.
+
+Nav "What we do" and the hero's "Browse our Data Projects" button now point at `#challenges`, since `#services` no longer exists. The replacement section `#start` (moved below About in December 2026, with no top padding so it sits close to the founder cards) is a centered panel: "Need the whole package or not sure where to start?", one line of copy, and a Book a Consultation button.
+
+### Blueprint, risk reduction and How we work (December 2026)
+
+The **Revenue Data Blueprint** section ($2,000 fixed, five business days, deliverables list, link to `/sample-blueprint`) and the **How we reduce project risk** cards were removed from the homepage by owner decision, along with the nav's "Blueprint" link. The site is moving from a single fixed-price entry offer to the problem → project pairs in Challenges, each with its own duration.
+
+Not yet reconciled with that change, and still describing the Blueprint as the offer: the meta, Open Graph and Twitter descriptions, the `priceRange` and FAQ structured data, the visible FAQ answers, the Contact button ("See If the Blueprint Fits"), and the `/sample-blueprint` pages, which are now reachable only from the sitemap. The removed risk cards also carried the NDA/DPA, minimum-access and no-lock-in promises; the FAQ still covers NDAs and DPAs.
+
+How we work is now four numbered pills (Fit call → Kickoff → Engagement → Completion) instead of five steps; "Your decision", which was about the Blueprint fee credit, is gone.
+
+### Payment options
+
+"How you can pay us" sits between How we work and About: five centered cards for Veem, Deel, Upwork, PayPal (Goods and Services), and international bank transfer, each with one line of copy. Sources for the marks, which matter because none of them can come from a CDN under the CSP:
+
+- **Deel** is Deel's own wordmark SVG (`website-media.deel.com/logo_revamp_…svg`, linked from deel.com), inlined with its `#1B1B1B` fill. It already spells the name, so that card has no text label.
+- **Upwork** is the Simple Icons glyph, tinted `#14A800` (Upwork's current brand green; the Simple Icons hex `#6FDA44` is too pale on white).
+- **PayPal** is the Simple Icons glyph in its `#002991` blue. The card says Goods and Services on purpose: that is the PayPal payment type meant for paying a business (Friends and Family is not), and it is the seller who pays its fee.
+- **International transfer** is a neutral bank glyph in site cobalt, drawn to match.
+- **Veem** is `website/logo-veem.webp`, a full-colour raster supplied by the owners (Veem publishes no vector logo). Its grey background was keyed out to transparency and it was resized to 297×64. It displays at 20px tall, not Deel's 24px, because its letters fill the whole image height and would otherwise look larger.
+
+### About, FAQ and pricing (December 2026)
+
+- **About** is written from the two founders' CVs: two senior analysts, private and publicly traded companies, and the industries they have worked in, with the pitch "two senior analysts ... for the price of one." The founder cards are titled Senior Data Scientist (Eduardo) and Analytics Engineer (Jose). Both CVs and LinkedIn profiles say "Senior Data Analyst", so keep the profiles in step or a prospect who clicks through sees a different title. Jose's current employer is described ("a publicly traded talent marketplace") rather than named.
+- **Pricing is now $45 an hour, covering both founders.** The FAQ cost answer and the `priceRange` in the ProfessionalService structured data say so.
+- **FAQ** is centered, has 7 questions (the engagement-length and "if the Blueprint finds a simple solution" questions were removed), and its `FAQPage` structured data was regenerated to match the visible questions word for word. The tools answer lists every tool in both CVs; on the page it is a bulleted list by category, in the structured data the same sentences run as one paragraph.
+- **The Contact section was removed.** It held the only on-page email address (`hello@primeanalytics.ai`, with the `email_click` event) and the "within one business day" response promise. The email remains only in the ProfessionalService structured data. Booking still works through every Book a Consultation button and the nav button.
+- `/privacy` (linked from the NDA answer and the footer) works: Cloudflare's asset handling serves `privacy.html` at that path. It 404s under `python -m http.server`, which does not strip `.html`; that is a local-preview limitation only.
+
 Challenges and FAQ were added after benchmarking four competitor agency sites (datasolutions.com, datasolutionsagency.com, value10x.ai, proiq.com). The July 2026 launch audit then replaced the vague "guarantees" framing with explicit project-risk controls and turned the audit into a named, deliverable-based offer. See "Launch UX audit record" below.
 
 ## Launch UX audit record
@@ -73,8 +120,8 @@ This is the permanent record of the pre-launch UX review. It deliberately does n
 - [x] Repositioned the hero around one buyer problem: disconnected marketing, sales, product, and revenue data.
 - [x] Changed the primary outcome from generic "data services" to revenue reporting and attribution that decision-makers can trust.
 - [x] Kept the target broad enough for the current go-to-market ("growing US companies") without claiming specialization the company has not yet earned.
-- [x] Replaced generic "Book a call" language with the intent-based "Discuss your data."
-- [x] Added call expectations beside the CTA: 20 minutes, no preparation, direct founder access.
+- [x] Replaced generic "Book a call" language with the intent-based "Discuss your data." (December 2026: the hero buttons are now "Book a Consultation" and "Browse our Data Projects" by owner decision; the nav button still says "Discuss your data.")
+- [x] Added call expectations beside the CTA: 20 minutes, no preparation, direct founder access. (December 2026: the hero note now reads "30 minutes · No preparation required · Free of charge".)
 - [x] Replaced the weak "See what we do" secondary CTA with a link to the concrete paid starting offer.
 - [x] Named the entry offer **Revenue Data Blueprint**.
 - [x] Reframed the $2,000 price around buyer deliverables instead of "about 20 hours of our time."
@@ -82,7 +129,7 @@ This is the permanent record of the pre-launch UX review. It deliberately does n
 - [x] Defined the delivery clock precisely: five business days after kickoff and required access are complete.
 - [x] Kept the full $2,000 build credit and made clear that the buyer retains every Blueprint deliverable.
 - [x] Removed the illustrative "CAC down 18%" result, which could be mistaken for an unsupported client outcome.
-- [x] Replaced it with a neutral system-output diagram that makes no performance claim.
+- [x] Replaced it with a neutral system-output diagram that makes no performance claim. (That diagram has since grown into the pipeline flow map described above. It still makes no performance claim: the outcome column states what the system lets you do, not a result anyone achieved.)
 - [x] Added an above-the-fold trust strip using only substantiated facts: combined experience, founder access, CST overlap, and client ownership.
 - [x] Replaced the "guarantees" concept with **How we reduce project risk**.
 - [x] Added explicit minimum-access, client-owned-infrastructure, NDA/DPA, and access-removal language.
@@ -94,7 +141,7 @@ This is the permanent record of the pre-launch UX review. It deliberately does n
 - [x] Changed "Questions we get asked" to "Common questions" so the copy does not imply a prospect history that may not exist.
 - [x] Aligned homepage FAQ structured data with visible FAQ copy.
 - [x] Added Open Graph and Twitter image alt text and tightened the search/social description around the named offer.
-- [x] Added a skip link, primary-nav label, anchor offset, Escape-to-close behavior, mobile scroll lock, and a visible mobile version of the hero diagram.
+- [x] Added a skip link, primary-nav label, anchor offset, Escape-to-close behavior, and mobile scroll lock. (The separate mobile hero diagram is gone: the flow map that replaced it reflows on its own.)
 - [x] Aligned the privacy page with the site's client-data and NDA/DPA language.
 
 ### Hero headline rationale
@@ -117,9 +164,7 @@ Its supporting copy is:
 
 > We help growing US companies connect marketing, sales, product, and revenue data, then build the attribution models and reporting their teams need to make confident decisions.
 
-The current version is broader, more defensible, and better aligned with the complete offer: attribution, pipelines, warehouses, models, and decision-facing reporting. It can speak to marketing, revenue operations, finance, product, and data leaders rather than only performance marketers. Its tradeoff is that it is less distinctive and less memorable than the previous headline.
-
-If the current headline underperforms or feels too conventional, the preferred hybrid to test is:
+That version was broader and more defensible, but its tradeoff was being less distinctive and less memorable. The hybrid this file had already named as the one to test was:
 
 > **Know what actually drives revenue.**
 
@@ -127,10 +172,15 @@ With:
 
 > We connect your marketing, sales, product, and revenue data, then build the attribution models and reporting your team can trust.
 
-The hybrid preserves the original headline's punch while avoiding the claim that every individual dollar can be attributed with certainty. Do not change the live headline based on preference alone; compare qualified-call conversion, CTA engagement, or structured prospect feedback once the site has enough traffic.
+The hybrid preserves the original headline's punch while avoiding the claim that every individual dollar can be attributed with certainty, and it still names the category, which a headline has to do while the company has no brand recognition or case studies to lean on.
+
+**The live headline is now "Target the right problems, / Find the best solutions."** This was an owner decision (December 2026). An earlier draft of this section rejected that wording as category-free: nothing in it says data, revenue, or attribution. The owners chose it anyway because it captures the real differentiator, which is that Prime diagnoses before it builds and will say a spreadsheet is enough. With the eyebrow line also removed, the category has to be carried by the supporting copy ("We connect all your marketing, sales, and product data to create the perfect environment for decision-making."), the page title, and the schematic directly below.
+
+Do not swap the headline again on preference alone. Compare qualified-call conversion, CTA engagement, or structured prospect feedback once the site has enough traffic, with "Know what actually drives revenue." as the first alternative to test.
 
 ### Required owner checks before or immediately after launch
 
+- [ ] **Switch Calendly to a 30-minute event.** The site now promises 30-minute calls (hero note, How we work, Contact), but every booking button still links to `calendly.com/eduardo-primeanalytics/20min`. Create the 30-minute event, then replace that URL everywhere it appears (including the Scheduling row of the stack table below).
 - [ ] **Verify every founder claim.** Both founders must confirm the combined 10+ years figure, individual role descriptions, named technology experience, and "fluent English" statement.
 - [x] **Define the Blueprint delivery workflow.** The internal checklist now defines scope defaults, start-clock criteria, all eight deliverables, QA, review, and handoff. The founders still need to turn these specifications into the working document templates before accepting payment.
 - [ ] **Prepare the legal documents.** Have a reviewed NDA, DPA, master services agreement, statement of work, and USD invoicing process ready; do not rely on website copy alone.
@@ -147,7 +197,7 @@ The hybrid preserves the original headline's punch while avoiding the claim that
 - [ ] **Monitor brand search monthly.** Track `Prime Analytics`, `Prime Analytics revenue data`, and `primeanalytics.ai`; branded discoverability is currently weak because established namesakes dominate.
 - [x] **Self-host fonts.** Bitter and IBM Plex font files are served from `/fonts/`, removing the Google Fonts request and simplifying the privacy story.
 - [ ] **Tighten the CSP when CSS/JS are externalized.** Inline CSS/JS currently requires `'unsafe-inline'`; do this only when the maintenance benefit justifies splitting the single file.
-- [ ] **Add professional founder photos only when both are ready.** Use consistent, real portraits; do not use stock imagery or AI-generated people.
+- [x] **Add professional founder photos only when both are ready.** Done December 2026: `website/founder-eduardo.webp` and `website/founder-jose.webp`, 400×400 square crops shown as circles on the About cards. The About section is now a single centered column; the facts list beside it (based in, clients, billing, LinkedIn links) was removed.
 - [ ] **Add certifications only if current and verifiable.** Link badges to the issuer where possible.
 - [ ] **Do not add testimonials, logos, client counts, outcome percentages, or "clients come back" language until each is real and permissioned.**
 
@@ -209,7 +259,7 @@ This checklist records the July 2026 review of ProIQ, DataSolutions, Data Soluti
 
 ### Explicitly rejected for now
 
-- [ ] Do not add AI services merely because competitors lead with AI.
+- [x] ~~Do not add AI services merely because competitors lead with AI.~~ **Superseded by owner decision (December 2026).** The Challenges section now pairs "You haven't implemented AI" with preparing client data for AI on their metrics. Do not go beyond that without something a founder can actually deliver.
 - [ ] Do not add a speculative ROI or “money left on the table” calculator.
 - [ ] Do not add an ROI guarantee before delivery economics and attribution boundaries are proven.
 - [ ] Do not manufacture industry specialization, project counts, return-client rates, awards, or performance percentages.
@@ -241,7 +291,7 @@ The keyword is an acquisition wedge, not the definition of the entire company. P
 Implemented placements:
 
 - [x] Dedicated page title, canonical URL, description, H1, section headings, and FAQs
-- [x] Homepage attribution service heading and contextual internal link
+- [x] Homepage attribution service heading and contextual internal link (December 2026: the service heading was removed with the Services section; the internal link now lives on the attribution solution pill in Challenges)
 - [x] Homepage About description and broader revenue-data metadata
 - [x] Sitemap entry for the focused page
 
@@ -256,7 +306,7 @@ Supporting topics used naturally across the page:
 - Data warehouse consulting
 - Analytics consulting
 
-The visible H1 remains **Revenue reporting your team can finally trust.** This is intentional. The smaller line above it ("Revenue attribution · Data infrastructure") is an eyebrow, not the H1. The conversion headline explains the outcome more clearly than an exact-match keyword headline; the title, headings, service copy, About copy, and future focused pages can carry the search language.
+The visible H1 is **Target the right problems, Find the best solutions.** This is intentional. There is no longer an eyebrow line above it carrying keywords. The conversion headline explains the outcome more clearly than an exact-match keyword headline; the title, headings, service copy, About copy, and future focused pages can carry the search language.
 
 Do not judge the keyword from intuition or estimated search volume alone. Monitor Search Console impressions, queries, qualified traffic, and booked calls. If attribution traffic is too narrow or low quality, improve or reposition the dedicated page before replacing the homepage's broader positioning.
 
