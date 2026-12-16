@@ -49,7 +49,9 @@ python3 -m http.server 8000 --directory website
 
 ## Site sections (in order)
 
-Nav → Hero → proof strip → **Tool stack marquee** → **Challenges/business questions** → Services → fit guidance → **Revenue Data Blueprint** → How We Work → risk reduction → About/founders → **FAQ** → Contact → Footer.
+Nav → Hero → **Pipeline flow map** → proof strip → **Tool stack marquee** → **Challenges/business questions** → Services → fit guidance → **Revenue Data Blueprint** → How We Work → risk reduction → About/founders → **FAQ** → Contact → Footer.
+
+The hero is a single full-width column of text. It used to be a two-column grid with an SVG schematic beside it; that schematic grew into the flow map below and the hero kept the space, which is what lets the H1 run to `clamp(2.6rem, 6.6vw, 4.6rem)`.
 
 The tool stack used to be a static list of names sitting low on the page, between risk reduction and About. It is now an auto-scrolling marquee of official vendor logos directly under the proof strip, so the technical credibility lands above the fold on most screens.
 
@@ -61,6 +63,18 @@ Four things about it are easy to break:
 - **Hex and Fivetran are not in any public icon set.** Their marks were lifted from the vendors' own assets (Fivetran's wordmark SVG, Hex's `favicon.svg`) and cropped to the glyph via `viewBox`. `SQL` is not a product and has no mark, so it uses a neutral database glyph drawn to match the weight of the real logos. The other eight come from Simple Icons. If a vendor rebrands, the source is the vendor's site, not a CDN we can bump.
 
 Motion is paused on hover and focus, and `prefers-reduced-motion: reduce` replaces the animation with a manually scrollable row.
+
+### Pipeline flow map
+
+The signature graphic directly under the hero. Four pipelines (`marketing_spend`, `web_events`, `crm_deals`, `all_sources`) each run Source → Warehouse → Modeling → Analysis → Outcome.
+
+- **There is one warehouse cell, not four.** `.flowgrid .hub` is placed at `grid-column:2; grid-row:1/5`, so a single Snowflake/BigQuery node spans every pipeline. The first draft repeated the chip once per row; that was wrong, because it showed four warehouses when the whole selling point is that there is one. If you add a fifth pipeline, bump the hub's `grid-row` end to `6`, or it will stop spanning.
+- **It is HTML and CSS grid, not SVG.** The old hero schematic was hand-placed SVG with `tspan` line breaks. At this amount of text that becomes unmaintainable and does not reflow, so the cells are now real wrapping HTML. A screen reader gets the content without a hand-written `aria-label`, and the stage names come from the `.flow-head` row on desktop and the per-stage `.st` label on mobile, so exactly one of the two is exposed at any width.
+- **Placement is explicit, via `.r1`–`.r4` and `.c1`/`.c3`/`.c4`/`.c5` classes.** Column 2 is left out of that set on purpose: it belongs to the hub. The mobile breakpoint resets all of it with `.flowgrid .stage{grid-column:1;grid-row:auto}`, which relies on being later in the file at equal specificity, so do not move the breakpoint above the placement rules.
+- **The dashed connectors are drawn in the grid gap.** Sources run 10px into a vertical rail at `.hub::before` (`left:-10px`, half the 20px gap); the warehouse feeds each modeling row off the matching rail at `.hub::after` via `.c3::before`. The last three columns chain across with full 20px `::after` connectors. Change `gap` and all four widths have to change with it or the lines will not meet.
+- **Mobile stacks every stage** into one chain, about 1675px tall on a 375px screen, roughly 13% of the page. The warehouse appears once, right after the first source, which is why its sub-line reads "shared by every pipeline below" rather than "one governed copy". If it ever needs to shrink, the options are a horizontally scrollable grid or dropping the middle stages on small screens; do not shrink the type further.
+
+`Statsig` appears in the `web_events` row but is not in the tool stack marquee, because it has no Simple Icons entry and no usable mark on its own site. If a logo turns up, add it to the marquee for consistency.
 
 Challenges and FAQ were added after benchmarking four competitor agency sites (datasolutions.com, datasolutionsagency.com, value10x.ai, proiq.com). The July 2026 launch audit then replaced the vague "guarantees" framing with explicit project-risk controls and turned the audit into a named, deliverable-based offer. See "Launch UX audit record" below.
 
@@ -82,7 +96,7 @@ This is the permanent record of the pre-launch UX review. It deliberately does n
 - [x] Defined the delivery clock precisely: five business days after kickoff and required access are complete.
 - [x] Kept the full $2,000 build credit and made clear that the buyer retains every Blueprint deliverable.
 - [x] Removed the illustrative "CAC down 18%" result, which could be mistaken for an unsupported client outcome.
-- [x] Replaced it with a neutral system-output diagram that makes no performance claim.
+- [x] Replaced it with a neutral system-output diagram that makes no performance claim. (That diagram has since grown into the pipeline flow map described above. It still makes no performance claim: the outcome column states what the system lets you do, not a result anyone achieved.)
 - [x] Added an above-the-fold trust strip using only substantiated facts: combined experience, founder access, CST overlap, and client ownership.
 - [x] Replaced the "guarantees" concept with **How we reduce project risk**.
 - [x] Added explicit minimum-access, client-owned-infrastructure, NDA/DPA, and access-removal language.
@@ -94,7 +108,7 @@ This is the permanent record of the pre-launch UX review. It deliberately does n
 - [x] Changed "Questions we get asked" to "Common questions" so the copy does not imply a prospect history that may not exist.
 - [x] Aligned homepage FAQ structured data with visible FAQ copy.
 - [x] Added Open Graph and Twitter image alt text and tightened the search/social description around the named offer.
-- [x] Added a skip link, primary-nav label, anchor offset, Escape-to-close behavior, mobile scroll lock, and a visible mobile version of the hero diagram.
+- [x] Added a skip link, primary-nav label, anchor offset, Escape-to-close behavior, and mobile scroll lock. (The separate mobile hero diagram is gone: the flow map that replaced it reflows on its own.)
 - [x] Aligned the privacy page with the site's client-data and NDA/DPA language.
 
 ### Hero headline rationale
@@ -117,9 +131,7 @@ Its supporting copy is:
 
 > We help growing US companies connect marketing, sales, product, and revenue data, then build the attribution models and reporting their teams need to make confident decisions.
 
-The current version is broader, more defensible, and better aligned with the complete offer: attribution, pipelines, warehouses, models, and decision-facing reporting. It can speak to marketing, revenue operations, finance, product, and data leaders rather than only performance marketers. Its tradeoff is that it is less distinctive and less memorable than the previous headline.
-
-If the current headline underperforms or feels too conventional, the preferred hybrid to test is:
+That version was broader and more defensible, but its tradeoff was being less distinctive and less memorable. It was replaced by the hybrid this file had already named as the one to test:
 
 > **Know what actually drives revenue.**
 
@@ -127,7 +139,11 @@ With:
 
 > We connect your marketing, sales, product, and revenue data, then build the attribution models and reporting your team can trust.
 
-The hybrid preserves the original headline's punch while avoiding the claim that every individual dollar can be attributed with certainty. Do not change the live headline based on preference alone; compare qualified-call conversion, CTA engagement, or structured prospect feedback once the site has enough traffic.
+**This is the live headline.** The hybrid preserves the original headline's punch while avoiding the claim that every individual dollar can be attributed with certainty, and it still names the category, which a headline has to do while the company has no brand recognition or case studies to lean on.
+
+It was adopted on judgement, not on data, which is exactly what the previous version of this section warned against. The warning still stands for the next change: do not swap the headline on preference alone. Compare qualified-call conversion, CTA engagement, or structured prospect feedback once the site has enough traffic, and treat the three headlines above as the candidate set rather than inventing a fourth.
+
+One wording that was considered and rejected: "Target the correct problems to find the best solutions." It has good rhythm and captures the real differentiator, which is that Prime diagnoses before it builds and will say a spreadsheet is enough. But it is category-free. Nothing in it says data, revenue, or attribution, so a cold visitor learns nothing about what is being sold. Revisit it only as a sub-headline or section heading, never as the H1 while the brand is unknown.
 
 ### Required owner checks before or immediately after launch
 
@@ -209,7 +225,7 @@ This checklist records the July 2026 review of ProIQ, DataSolutions, Data Soluti
 
 ### Explicitly rejected for now
 
-- [ ] Do not add AI services merely because competitors lead with AI.
+- [x] ~~Do not add AI services merely because competitors lead with AI.~~ **Superseded by owner decision (December 2026).** Eduardo confirmed the semantic layer and AI-driven metrics are an existing skillset rather than a competitor-chasing addition, so the `all_sources` row of the pipeline flow map advertises them. The original caution still applies to anything beyond that row: do not add AI copy, services, or badges that are not backed by something a founder can actually deliver.
 - [ ] Do not add a speculative ROI or “money left on the table” calculator.
 - [ ] Do not add an ROI guarantee before delivery economics and attribution boundaries are proven.
 - [ ] Do not manufacture industry specialization, project counts, return-client rates, awards, or performance percentages.
