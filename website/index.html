@@ -35,11 +35,11 @@
   "description": "Revenue attribution, data infrastructure, and decision-support reporting for growing US companies.",
   "email": "hello@primeanalytics.ai",
   "image": "https://primeanalytics.ai/og-image.png",
-  "priceRange": "$2,000+",
+  "priceRange": "$45 per hour",
   "areaServed": "US",
   "founder": [
     { "@type": "Person", "name": "Eduardo Chacón", "sameAs": "https://www.linkedin.com/in/eduardo-chacon/" },
-    { "@type": "Person", "name": "Jose Bardales", "sameAs": "https://josefbardales.github.io" }
+    { "@type": "Person", "name": "Jose Bardales", "sameAs": "https://www.linkedin.com/in/josefbardales/" }
   ]
 }
 </script>
@@ -52,12 +52,7 @@
     {
       "@type": "Question",
       "name": "What does a project actually cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The Revenue Data Blueprint is a fixed $2,000 and is credited in full toward implementation if you hire us to build. It includes a focused assessment of the agreed business question and relevant systems, source inventory, data quality and reporting review, recommended architecture, prioritized roadmap, recorded findings presentation, and fixed-price implementation proposal. You keep the Blueprint whether or not we work together afterward." }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does an engagement take?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The Revenue Data Blueprint is delivered within five business days of kickoff and receipt of the required access. If we move into implementation, we deliver work in weekly milestones so you can review progress as it happens. Total implementation time depends on the agreed scope." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Our rate is $45 an hour, and it covers both founders. Two senior analysts share your project across the week, so you get full-week coverage and two sets of eyes for the price of one." }
     },
     {
       "@type": "Question",
@@ -71,13 +66,8 @@
     },
     {
       "@type": "Question",
-      "name": "What happens if the Blueprint identifies a simple solution?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We'll recommend the smallest solution that reliably answers your business question. If that means a spreadsheet, a dashboard, or a lightweight reporting process instead of a full data platform, that's exactly what we'll recommend. Our goal is dependable decision-making, not unnecessary complexity." }
-    },
-    {
-      "@type": "Question",
       "name": "What tools do you use?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We work with Snowflake or BigQuery for the warehouse, dbt for transformation, and Hex, Looker, or Tableau for reporting. Every recommendation is based on your business, existing systems, and internal capabilities, not a predefined technology stack." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Warehousing and transformation: Snowflake, BigQuery, dbt, Dataform, and the Cube semantic layer, with Reverse ETL back into your tools. Code: SQL (BigQuery, PostgreSQL, MySQL, SQL Server), Python (pandas, NumPy, scikit-learn), Git and GitHub. Reporting and apps: Tableau, Power BI, Looker, Looker Studio, Hex, Streamlit on Google Cloud Run, Jupyter, Apache Zeppelin, Excel and Power Query, Google Sheets. Marketing and product data: Google Analytics, Google Search Console, Google Ads, Mixpanel, AppsFlyer, Salesforce, Shopify, Klaviyo, Braze, Five9, and Zendesk. AI: LLMs in BigQuery (Gemini), Hex Agent with context from your data, and AI-assisted development. Delivery: Jira, Confluence, Trello, Shortcut, and Slack, run as Agile or Scrum. Every recommendation is based on your business, existing systems, and internal capabilities, not a predefined technology stack." }
     },
     {
       "@type": "Question",
@@ -155,19 +145,15 @@ nav{
 
 /* ---------- Hero ---------- */
 header.hero{padding:96px 0 60px}
-.hero-inner{max-width:820px}
-.eyebrow{
-  font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--cobalt);margin-bottom:18px;font-weight:500;
-}
+.hero-inner{max-width:880px;margin:0 auto;text-align:center}
 h1{
   font-family:'Bitter',serif;font-weight:800;
   font-size:clamp(2.6rem,6.6vw,4.6rem);line-height:1.04;letter-spacing:-.03em;
   margin-bottom:24px;
 }
 h1 em{font-style:normal;color:var(--cobalt)}
-.hero p.lede{font-size:1.2rem;color:var(--muted);max-width:46ch;margin-bottom:34px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero p.lede{font-size:1.2rem;color:var(--muted);max-width:50ch;margin:0 auto 34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .cta-note{font-size:.82rem;color:var(--muted);margin-top:14px}
 
 /* ---------- Proof strip ---------- */
@@ -179,148 +165,105 @@ h1 em{font-style:normal;color:var(--cobalt)}
 .proof-item:last-child{border-right:0}
 .proof-item strong{display:block;color:#fff;font-size:.98rem;margin-bottom:3px}
 .proof-item span{display:block;color:#B9C6D6;font-size:.82rem}
+.proof-item a{display:inline-block;margin-top:6px;color:#fff;font-size:.8rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.proof-item a:hover{color:#B9C6D6}
 
-/* ---------- Pipeline flow map (signature) ----------
-   One grid, not four. The warehouse is a single cell spanning every row, because
-   there IS only one warehouse: all four pipelines land in the same copy. Dashed
-   rails down both of its sides are what the per-row connectors run into, so the
-   picture reads converge -> one warehouse -> diverge, the way the old SVG
-   schematic did. Built as HTML/CSS grid rather than SVG: the cells carry real
-   wrapping text, so it reflows at any width and a screen reader gets the content
-   without a hand-written aria description. */
+/* ---------- Pipeline schematic (signature) ----------
+   Same look as the original hero SVG (pills, dashed animated flows), laid out
+   left to right: three sources converge on one warehouse, which fans out to one
+   analysis pill per source, each feeding its own outcome. Two drawings of the
+   same diagram: .sc-wide for desktop, .sc-tall (stacked) under 720px, because
+   a 1100-unit-wide SVG scaled to a phone would make the text unreadable. */
 .flow-section{padding:0 0 26px}
 .flow-title{
-  font-family:'Bitter',serif;font-weight:800;letter-spacing:-.015em;
-  font-size:clamp(1.3rem,2.4vw,1.7rem);margin-bottom:6px;
+  font-family:'Bitter',serif;font-weight:800;letter-spacing:-.015em;text-align:center;
+  font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:20px;
 }
-.flow-sub{color:var(--muted);font-size:.97rem;margin-bottom:20px;max-width:62ch}
-.flowmap{
-  --flow-cols:1.05fr .85fr 1fr 1.3fr 1.05fr;
+.schematic{
   background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:20px 24px 22px;box-shadow:0 12px 32px rgba(22,40,60,.08);
+  padding:26px 28px;box-shadow:0 12px 32px rgba(22,40,60,.08);
 }
-.flow-head,.flowgrid{display:grid;grid-template-columns:var(--flow-cols);gap:20px}
-.flow-head{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.flow-head span{
-  font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);
-}
-.flowgrid{gap:16px 20px}
-.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
-.stage b{
-  display:block;font-family:'IBM Plex Mono',monospace;font-size:.8rem;
-  font-weight:500;color:var(--ink);line-height:1.35;
-}
-.stage .sub{display:block;margin-top:5px;font-size:.73rem;color:var(--muted);line-height:1.45}
-.stage .st{display:none}
-.stage.out{background:rgba(36,86,199,.06);border-color:rgba(36,86,199,.26)}
-.stage.out b{color:var(--cobalt)}
-/* Explicit placement: the hub owns column 2 for all four rows. */
-.flowgrid .c1{grid-column:1}
-.flowgrid .c3{grid-column:3}
-.flowgrid .c4{grid-column:4}
-.flowgrid .c5{grid-column:5}
-.flowgrid .r1{grid-row:1}
-.flowgrid .r2{grid-row:2}
-.flowgrid .r3{grid-row:3}
-.flowgrid .r4{grid-row:4}
-.flowgrid .hub{
-  grid-column:2;grid-row:1/5;background:#F6F8FB;
-  display:flex;flex-direction:column;justify-content:center;
-}
-/* Connectors. Sources stop at the left rail, the warehouse feeds each model row
-   off the right rail, and the last three columns chain straight across. */
-.flowgrid .c1::after,.flowgrid .c3::before,
-.flowgrid .c3::after,.flowgrid .c4::after{
-  content:'';position:absolute;top:50%;height:2px;margin-top:-1px;
-  background-image:repeating-linear-gradient(90deg,var(--cobalt) 0 6px,transparent 6px 12px);
-  animation:flow-dash 1.4s linear infinite;
-}
-.flowgrid .c1::after{left:100%;width:10px}
-.flowgrid .c3::before{right:100%;width:10px}
-.flowgrid .c3::after,.flowgrid .c4::after{left:100%;width:20px}
-.flowgrid .hub::before,.flowgrid .hub::after{
-  content:'';position:absolute;top:0;bottom:0;width:2px;opacity:.55;
-  background-image:repeating-linear-gradient(180deg,var(--cobalt) 0 5px,transparent 5px 10px);
-}
-.flowgrid .hub::before{left:-10px}
-.flowgrid .hub::after{right:-10px}
-@keyframes flow-dash{to{background-position:12px 0}}
-@keyframes flow-dash-v{to{background-position:0 10px}}
+.schematic svg{width:100%;height:auto;display:block}
+.schematic .sc-tall{display:none;max-width:360px;margin:0 auto}
+.sc-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;fill:var(--muted)}
+.sc-node{fill:#fff;stroke:var(--line);stroke-width:1.5}
+.sc-out{fill:#EEF2FB;stroke:rgba(36,86,199,.3);stroke-width:1.5}
+.sc-node-title{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;fill:var(--ink)}
+.sc-metric{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:var(--cobalt);font-weight:500}
+/* Presentation attributes lose to these class rules, so mobile sizes live here too. */
+.sc-tall .sc-node-title,.sc-tall .sc-metric{font-size:12px}
+.sc-tall .sc-src{font-size:11px}
+.sc-flow{stroke:var(--cobalt);stroke-width:2;fill:none;stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .stage::after,.stage::before{animation:none}
+  .sc-flow{animation:none}
   .marquee{overflow-x:auto}
   .marquee-track{animation:none}
   .marquee-track[aria-hidden="true"]{display:none}
 }
 
 /* ---------- Sections ---------- */
-section{padding:72px 0}
-.sec-head{margin-bottom:44px;max-width:38em}
+section{padding:48px 0}
+.sec-head{margin-bottom:34px;max-width:38em}
 h2{font-family:'Bitter',serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.015em;margin-bottom:12px}
 .sec-head p{color:var(--muted)}
 
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:12px;
-  padding:28px 24px;transition:transform .15s ease, box-shadow .15s ease;
-}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(22,40,60,.09)}
-.card .tag{
-  font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--amber-ink);font-weight:500;display:block;margin-bottom:12px;
-}
-.card h3{font-size:1.08rem;font-weight:600;margin-bottom:10px}
-.card p{font-size:.94rem;color:var(--muted)}
-.card > a{display:inline-block;margin-top:14px;font-size:.9rem;font-weight:600;text-decoration:none}
-.cards.two{grid-template-columns:repeat(2,1fr)}
-/* ---------- Fit ---------- */
-.fit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
-.fit-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px}
-.fit-panel h3{font-size:1.08rem;margin-bottom:16px}
-.fit-list{list-style:none}
-.fit-list li{position:relative;padding:0 0 12px 26px;color:var(--muted);font-size:.94rem}
-.fit-list li::before{position:absolute;left:0;color:var(--cobalt);font-weight:600}
-.fit-list.yes li::before{content:'✓'}
-.fit-list.no li::before{content:'–'}
-.principle{
-  margin-top:20px;padding:18px 20px;border-left:3px solid var(--amber);
-  background:rgba(232,161,60,.08);font-weight:600;
-}
-.principle span{display:block;color:var(--muted);font-weight:400;font-size:.88rem;margin-top:4px}
-
-/* ---------- Blueprint ---------- */
-.blueprint{
-  display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;
+/* ---------- Start ("not sure where to start?" CTA) ---------- */
+#start{padding-top:0}
+.start-panel{
+  max-width:860px;margin:0 auto;text-align:center;
   background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:40px;box-shadow:0 12px 32px rgba(22,40,60,.07);
+  padding:44px 32px;box-shadow:0 12px 32px rgba(22,40,60,.07);
 }
-.blueprint-price{font-family:'Bitter',serif;font-size:2rem;font-weight:800;color:var(--cobalt);line-height:1.15;margin:14px 0 4px}
-.blueprint-time{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:.82rem;margin-bottom:20px}
-.blueprint-copy p{color:var(--muted);margin-bottom:18px}
-.blueprint-copy .btn{margin:0 8px 8px 0}
-.sample-note{font-size:.82rem !important;margin:10px 0 0 !important;max-width:38em}
-.deliverables{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
-.deliverables li{position:relative;padding-left:24px;font-size:.92rem}
-.deliverables li::before{content:'✓';position:absolute;left:0;color:var(--cobalt);font-weight:600}
+.start-panel p{color:var(--muted);margin-bottom:26px}
 
-/* ---------- Challenges ---------- */
-.pains{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.pain{
-  display:flex;gap:16px;align-items:flex-start;
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+/* ---------- Challenges: problem pill -> solution pill ---------- */
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.pairs{max-width:980px;margin:0 auto;display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;gap:12px}
+.prob,.sol{border-radius:22px;padding:16px 24px;font-size:.95rem;line-height:1.45;height:100%;display:flex;align-items:center}
+.prob{background:#FDECEC;border:1px solid #F4C7C7;color:#8E2B2B}
+.sol{
+  background:#15803D;border:1px solid #15803D;color:#fff;font-weight:600;
+  justify-content:space-between;gap:14px;text-decoration:none;
 }
-.pain .x{
-  flex-shrink:0;width:26px;height:26px;border-radius:7px;
-  background:rgba(232,161,60,.14);color:var(--amber);
-  display:flex;align-items:center;justify-content:center;
-  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.95rem;
+a.sol:hover{background:#116B33}
+.sol .dur{
+  flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;
+  background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;white-space:nowrap;
 }
-.pain p{font-size:.94rem;color:var(--ink);margin:0}
+.pair-arrow{text-align:center;color:var(--cobalt);font-size:1.3rem;font-weight:600}
+
+/* ---------- Payment options ----------
+   Logo cards in the same spirit as the tool marquee: marks are inline SVG and
+   tinted in CSS. Deel's mark is its own wordmark (from deel.com), so its card
+   has no separate name, and neither does Veem's, which is a full-colour raster
+   (logo-veem.webp) because Veem publishes no vector logo. Upwork and PayPal
+   are from Simple Icons. */
+.pay-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pay{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:24px 22px;text-align:center;box-shadow:0 6px 18px rgba(22,40,60,.05);
+}
+.pay-mark{
+  height:40px;display:flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:700;font-size:1.08rem;line-height:1.2;color:var(--ink);margin-bottom:12px;
+}
+.pay-mark svg{height:26px;width:auto;fill:currentColor;flex-shrink:0}
+.pay-mark svg.deel{height:24px;color:#1B1B1B}
+/* Veem's letters fill the whole image height (no ascenders), so 20px reads as the same size as Deel's 24px wordmark. */
+.pay-mark img.veem{height:20px;width:auto}
+.pay-mark svg.upwork{color:#14A800}
+.pay-mark svg.paypal{color:#002991}
+.pay-mark svg.bank{fill:none;stroke:var(--cobalt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pay p{font-size:.9rem;color:var(--muted);margin:0}
 
 /* ---------- FAQ ---------- */
-.faq{max-width:42em}
+.faq{max-width:42em;margin:0 auto}
+.faq-tools{margin:4px 0 12px 18px;color:var(--muted);font-size:.94rem}
+.faq-tools li{margin-bottom:6px}
+.faq-tools strong{color:var(--ink);font-weight:600}
 .faq details{border-bottom:1px solid var(--line);padding:8px 0}
 .faq details:first-child{border-top:1px solid var(--line)}
 .faq summary{
@@ -336,13 +279,17 @@ h2{font-family:'Bitter',serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem)
 .faq details[open] summary::after{content:'−'}
 .faq details p{color:var(--muted);margin-top:12px;font-size:.93rem;max-width:38em}
 
-/* ---------- How we work ---------- */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:step}
-.step{border-top:3px solid var(--cobalt);padding-top:18px}
-.step h3{font-size:1.02rem;font-weight:600;margin-bottom:8px}
+/* ---------- How we work: numbered step pills ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step;text-align:center}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:22px 22px 24px;box-shadow:0 6px 18px rgba(22,40,60,.05);
+}
+.step h3{font-size:1.02rem;font-weight:600;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:10px}
 .step h3::before{
   counter-increment:step;content:counter(step,decimal-leading-zero);
-  font-family:'IBM Plex Mono',monospace;color:var(--cobalt);margin-right:10px;font-weight:500;
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:500;color:var(--cobalt);
+  background:rgba(36,86,199,.08);border:1px solid rgba(36,86,199,.22);border-radius:999px;padding:2px 9px;
 }
 .step p{font-size:.93rem;color:var(--muted)}
 
@@ -400,64 +347,43 @@ h2{font-family:'Bitter',serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem)
 .techbar .tool[data-brand="tableau"]   svg{color:#E97627}
 
 /* ---------- About ---------- */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.about p{color:var(--muted);margin-bottom:16px}
-.founders{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-.founder{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-.founder h3{font-size:1.02rem;margin-bottom:2px}
+.about{max-width:860px;margin:0 auto;text-align:center}
+.about > p{color:var(--muted);margin:0 auto 16px;max-width:44em}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.founder{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:28px 24px;box-shadow:0 6px 18px rgba(22,40,60,.05);
+}
+.founder img{
+  width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;
+  margin:0 auto 16px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);
+}
+.founder h3{font-size:1.06rem;margin-bottom:2px}
 .founder .role{font-family:'IBM Plex Mono',monospace;color:var(--cobalt);font-size:.75rem;margin-bottom:12px}
-.founder p{font-size:.9rem;margin-bottom:12px}
-.fact{
-  display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0;
-}
-.fact .k{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--cobalt);min-width:130px}
-.fact .v{font-size:.95rem}
-
-/* ---------- Contact ---------- */
-.contact{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:56px 48px;text-align:center;box-shadow:0 12px 32px rgba(22,40,60,.07);
-}
-.contact p{color:var(--muted);max-width:32em;margin:0 auto 28px}
-.reassurance{display:flex;justify-content:center;gap:10px 20px;flex-wrap:wrap;margin:18px 0 24px;color:var(--muted);font-size:.85rem}
-.reassurance span::before{content:'✓';color:var(--good);font-weight:600;margin-right:6px}
-.contact .mono{font-family:'IBM Plex Mono',monospace;font-size:.9rem;color:var(--muted);margin-top:18px}
+.founder p{font-size:.9rem;color:var(--muted);margin-bottom:12px}
 
 footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
 .foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem}
 
 /* ---------- Responsive ---------- */
+@media (max-width:720px){
+  .schematic .sc-wide{display:none}
+  .schematic .sc-tall{display:block}
+}
+@media (max-width:1000px) and (min-width:861px){
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .pay-grid{grid-template-columns:repeat(3,1fr)}
+}
 @media (max-width:860px){
   body.menu-open{overflow:hidden}
-  .cards,.cards.two,.steps,.pains,.fit-grid{grid-template-columns:1fr}
-  /* Everything becomes one vertical chain. The column header row goes away and
-     each stage carries its own .st label instead. The warehouse still appears
-     exactly once, after the first source, which is why its sub-line says it is
-     shared rather than repeating the chip per pipeline. */
-  .flow-head{display:none}
-  .flowmap{padding:14px 16px}
-  .flowgrid{grid-template-columns:1fr;gap:0}
-  .flowgrid .stage{grid-column:1;grid-row:auto;margin-top:12px;padding:10px 12px}
-  .flowgrid .hub{display:block}
-  .flowgrid .hub::before,.flowgrid .c3::before{display:none}
-  /* A new pipeline starts at each source cell, so give it breathing room. */
-  .flowgrid .c1{margin-top:26px}
-  .flowgrid .r1.c1{margin-top:0}
-  .stage .st{
-    display:block;font-family:'IBM Plex Mono',monospace;font-size:.6rem;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;
-  }
-  .flowgrid .c1::after,.flowgrid .c3::after,
-  .flowgrid .c4::after,.flowgrid .hub::after{
-    top:100%;bottom:auto;left:24px;right:auto;width:2px;height:12px;margin-top:0;opacity:1;
-    background-image:repeating-linear-gradient(180deg,var(--cobalt) 0 5px,transparent 5px 10px);
-    animation-name:flow-dash-v;
-  }
+  .steps{grid-template-columns:1fr}
+  .pay-grid{grid-template-columns:1fr 1fr}
+  .pair{grid-template-columns:1fr;gap:6px}
+  .pair-arrow{transform:rotate(90deg);line-height:1}
+  .pairs{gap:26px}
   .proof-strip{grid-template-columns:1fr 1fr}
   .proof-item:nth-child(2){border-right:0}
   .proof-item:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}
-  .blueprint{grid-template-columns:1fr;padding:30px 24px;gap:24px}
-  .about-grid{grid-template-columns:1fr;gap:28px}
   .nav-toggle-btn{display:flex}
   .nav-links{
     position:absolute;top:100%;left:0;right:0;
@@ -469,17 +395,17 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
   .nav-links .btn{display:inline-block;margin:16px 24px}
   .nav-toggle-input:checked ~ .nav-links{max-height:400px}
   header.hero{padding:56px 0 48px}
-  section{padding:52px 0}
+  section{padding:40px 0}
   .tech-section{padding:20px 0 0}
   .techbar .tool{font-size:.87rem;padding:9px 17px;gap:10px}
   .techbar .tool svg{width:20px;height:20px}
   .techbar .tool svg.wide{width:30px}
   .marquee-track{animation-duration:34s}
-  .contact{padding:40px 24px}
 }
 @media (max-width:480px){
-  .flowmap{padding:4px 12px 14px}
-  .proof-strip,.founders,.deliverables{grid-template-columns:1fr}
+  .pay-grid{grid-template-columns:1fr}
+  .schematic{padding:16px 12px}
+  .proof-strip,.founders{grid-template-columns:1fr}
   .proof-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
   .proof-item:last-child{border-bottom:0}
 }
@@ -496,8 +422,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="#services">What we do</a>
-      <a href="#blueprint">Blueprint</a>
+      <a href="#challenges">What we do</a>
       <a href="#process">How we work</a>
       <a href="#about">About</a>
       <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Discuss your data</a>
@@ -510,60 +435,80 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-inner">
-      <div class="eyebrow">Revenue attribution · Data infrastructure</div>
-      <h1>Know what <em>actually drives revenue.</em></h1>
-      <p class="lede">We connect your marketing, sales, product, and revenue data, then build the attribution models and reporting your team can trust.</p>
+      <h1>Target the right problems,<br> <em>Find the best solutions.</em></h1>
+      <p class="lede">We connect all your marketing, sales, and product data to create the perfect environment for decision-making.</p>
       <div class="hero-ctas">
-        <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Discuss your data</a>
-        <a class="btn ghost" href="#blueprint">See the $2,000 blueprint</a>
+        <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Book a Consultation</a>
+        <a class="btn ghost" href="#challenges">Browse our Data Projects</a>
       </div>
-      <p class="cta-note">20 minutes · No preparation required · Speak directly with a founder</p>
+      <p class="cta-note">30 minutes · No preparation required · Free of charge</p>
     </div>
   </div>
 </header>
 
 <section class="flow-section" aria-labelledby="flow-heading">
   <div class="wrap">
-    <h2 class="flow-title" id="flow-heading">Four pipelines, one warehouse</h2>
-    <p class="flow-sub">Marketing, product, and sales data all land in the same governed copy, so every number on every dashboard traces back to the system that produced it.</p>
-    <div class="flowmap">
-      <div class="flow-head">
-        <span>Source</span><span>Warehouse</span><span>Modeling</span><span>Analysis</span><span>Outcome</span>
-      </div>
-      <div class="flowgrid">
-        <div class="stage r1 c1"><span class="st">Source</span><b>marketing_spend</b><span class="sub">Google Ads, Meta, LinkedIn, loaded by Fivetran</span></div>
-
-        <div class="stage hub"><span class="st">Warehouse</span><b>Snowflake / BigQuery</b><span class="sub">one governed copy, shared by every pipeline below</span></div>
-
-        <div class="stage r1 c3"><span class="st">Modeling</span><b>dbt</b><span class="sub">multi-touch attribution</span></div>
-        <div class="stage r1 c4"><span class="st">Analysis</span><b>Conversion rate, ROI, customer lifetime value</b><span class="sub">by channel and campaign, in Hex or Looker</span></div>
-        <div class="stage out r1 c5"><span class="st">Outcome</span><b>Spend where it pays back</b><span class="sub">cut the budget that does not earn its place</span></div>
-
-        <div class="stage r2 c1"><span class="st">Source</span><b>web_events</b><span class="sub">GA4, Mixpanel, first-party site events</span></div>
-        <div class="stage r2 c3"><span class="st">Modeling</span><b>dbt, Statsig experiments</b><span class="sub">assignment, exposure, and readout</span></div>
-        <div class="stage r2 c4"><span class="st">Analysis</span><b>Sessions, registration rate, activation, drop-off by step</b><span class="sub">per funnel step and per variant</span></div>
-        <div class="stage out r2 c5"><span class="st">Outcome</span><b>A signup path that converts</b><span class="sub">fix the step people actually abandon</span></div>
-
-        <div class="stage r3 c1"><span class="st">Source</span><b>crm_deals</b><span class="sub">HubSpot or Salesforce, stage by stage</span></div>
-        <div class="stage r3 c3"><span class="st">Modeling</span><b>dbt</b><span class="sub">pipeline and stage history</span></div>
-        <div class="stage r3 c4"><span class="st">Analysis</span><b>Win rate, sales cycle length, channel to closed revenue</b><span class="sub">joined back to the campaign that sourced it</span></div>
-        <div class="stage out r3 c5"><span class="st">Outcome</span><b>Know which channels actually close</b><span class="sub">measure signed contracts, not raw leads</span></div>
-
-        <div class="stage r4 c1"><span class="st">Source</span><b>all_sources</b><span class="sub">the three above, joined on one identity</span></div>
-        <div class="stage r4 c3"><span class="st">Modeling</span><b>Semantic layer</b><span class="sub">one definition per metric</span></div>
-        <div class="stage r4 c4"><span class="st">Analysis</span><b>AI-driven metrics</b><span class="sub">ask in plain language, get the governed number</span></div>
-        <div class="stage out r4 c5"><span class="st">Outcome</span><b>The same number in every tool</b><span class="sub">no more duelling dashboards</span></div>
-      </div>
+    <h2 class="flow-title" id="flow-heading">Turn your data into decisions.</h2>
+    <div class="schematic" role="img" aria-label="Diagram: marketing spend, web events, and CRM deals flow into one Snowflake or BigQuery warehouse. From there, conversion rate, ROI and LTV lead to spending to grow; sessions, activation and drop-off lead to engaging your users; and win rate, sales cycle and closed revenue lead to closing more deals.">
+      <svg class="sc-wide" viewBox="0 0 1100 210" aria-hidden="true" focusable="false">
+        <text x="20" y="22" class="sc-label">SOURCES</text>
+        <text x="260" y="22" class="sc-label">WAREHOUSE</text>
+        <text x="540" y="22" class="sc-label">ANALYSIS</text>
+        <text x="910" y="22" class="sc-label">OUTCOME</text>
+        <rect x="20" y="40" width="150" height="40" rx="8" class="sc-node"/><text x="36" y="60" dominant-baseline="central" class="sc-node-title">marketing_spend</text>
+        <path class="sc-flow" d="M170 60 C215 60, 215 120, 260 120"/>
+        <rect x="20" y="100" width="150" height="40" rx="8" class="sc-node"/><text x="36" y="120" dominant-baseline="central" class="sc-node-title">web_events</text>
+        <path class="sc-flow" d="M170 120 C215 120, 215 120, 260 120"/>
+        <rect x="20" y="160" width="150" height="40" rx="8" class="sc-node"/><text x="36" y="180" dominant-baseline="central" class="sc-node-title">crm_deals</text>
+        <path class="sc-flow" d="M170 180 C215 180, 215 120, 260 120"/>
+        <rect x="260" y="98" width="190" height="44" rx="8" class="sc-node"/><text x="276" y="120" dominant-baseline="central" class="sc-node-title">snowflake / bigquery</text>
+        <path class="sc-flow" d="M450 120 C495 120, 495 60, 540 60"/>
+        <rect x="540" y="40" width="300" height="40" rx="8" class="sc-node"/><text x="556" y="60" dominant-baseline="central" class="sc-node-title">Conversion Rate, ROI, LTV</text>
+        <path class="sc-flow" d="M840 60 L910 60"/>
+        <rect x="910" y="40" width="170" height="40" rx="8" class="sc-out"/><text x="926" y="60" dominant-baseline="central" class="sc-metric">Spend to grow</text>
+        <path class="sc-flow" d="M450 120 C495 120, 495 120, 540 120"/>
+        <rect x="540" y="100" width="300" height="40" rx="8" class="sc-node"/><text x="556" y="120" dominant-baseline="central" class="sc-node-title">Sessions, Activation, Drop-Off</text>
+        <path class="sc-flow" d="M840 120 L910 120"/>
+        <rect x="910" y="100" width="170" height="40" rx="8" class="sc-out"/><text x="926" y="120" dominant-baseline="central" class="sc-metric">Engage your users</text>
+        <path class="sc-flow" d="M450 120 C495 120, 495 180, 540 180"/>
+        <rect x="540" y="160" width="300" height="40" rx="8" class="sc-node"/><text x="556" y="180" dominant-baseline="central" class="sc-node-title">Win Rate, Sales Cycle, Closed Revenue</text>
+        <path class="sc-flow" d="M840 180 L910 180"/>
+        <rect x="910" y="160" width="170" height="40" rx="8" class="sc-out"/><text x="926" y="180" dominant-baseline="central" class="sc-metric">Close more deals</text>
+      </svg>
+      <svg class="sc-tall" viewBox="0 0 340 520" aria-hidden="true" focusable="false">
+        <text x="0" y="12" class="sc-label">SOURCES</text>
+        <rect x="0" y="22" width="108" height="36" rx="8" class="sc-node"/><text x="54" y="40" text-anchor="middle" dominant-baseline="central" class="sc-node-title sc-src">marketing_spend</text>
+        <rect x="116" y="22" width="108" height="36" rx="8" class="sc-node"/><text x="170" y="40" text-anchor="middle" dominant-baseline="central" class="sc-node-title sc-src">web_events</text>
+        <rect x="232" y="22" width="108" height="36" rx="8" class="sc-node"/><text x="286" y="40" text-anchor="middle" dominant-baseline="central" class="sc-node-title sc-src">crm_deals</text>
+        <path class="sc-flow" d="M54 58 C54 90, 170 80, 170 110"/>
+        <path class="sc-flow" d="M170 58 L170 110"/>
+        <path class="sc-flow" d="M286 58 C286 90, 170 80, 170 110"/>
+        <rect x="75" y="110" width="190" height="38" rx="8" class="sc-node"/><text x="170" y="129" text-anchor="middle" dominant-baseline="central" class="sc-node-title">snowflake / bigquery</text>
+        <text x="340" y="190" text-anchor="end" class="sc-label">ANALYSIS → OUTCOME</text>
+        <path class="sc-flow" d="M170 148 C170 180, 12 170, 12 205 L12 444"/>
+        <path class="sc-flow" d="M12 224 L28 224"/>
+        <rect x="28" y="205" width="312" height="38" rx="8" class="sc-node"/><text x="42" y="224" dominant-baseline="central" class="sc-node-title">Conversion Rate, ROI, LTV</text>
+        <path class="sc-flow" d="M60 243 L60 261"/>
+        <rect x="28" y="261" width="170" height="34" rx="8" class="sc-out"/><text x="42" y="278" dominant-baseline="central" class="sc-metric">Spend to grow</text>
+        <path class="sc-flow" d="M12 334 L28 334"/>
+        <rect x="28" y="315" width="312" height="38" rx="8" class="sc-node"/><text x="42" y="334" dominant-baseline="central" class="sc-node-title">Sessions, Activation, Drop-Off</text>
+        <path class="sc-flow" d="M60 353 L60 371"/>
+        <rect x="28" y="371" width="170" height="34" rx="8" class="sc-out"/><text x="42" y="388" dominant-baseline="central" class="sc-metric">Engage your users</text>
+        <path class="sc-flow" d="M12 444 L28 444"/>
+        <rect x="28" y="425" width="312" height="38" rx="8" class="sc-node"/><text x="42" y="444" dominant-baseline="central" class="sc-node-title">Win Rate, Sales Cycle, Closed Revenue</text>
+        <path class="sc-flow" d="M60 463 L60 481"/>
+        <rect x="28" y="481" width="170" height="34" rx="8" class="sc-out"/><text x="42" y="498" dominant-baseline="central" class="sc-metric">Close more deals</text>
+      </svg>
     </div>
   </div>
 </section>
 
 <div class="wrap" aria-label="Prime Analytics at a glance">
   <div class="proof-strip">
-    <div class="proof-item"><strong>10+ years</strong><span>Combined hands-on analytics experience</span></div>
-    <div class="proof-item"><strong>Founder-led</strong><span>No sales-to-junior handoff</span></div>
-    <div class="proof-item"><strong>US-aligned</strong><span>CST with fluent English communication</span></div>
-    <div class="proof-item"><strong>Client-owned</strong><span>Your infrastructure, code, and documentation</span></div>
+    <div class="proof-item"><strong>10+ years</strong><span>Experience across the full analytics stack in every department</span></div>
+    <div class="proof-item"><strong>Founder-led</strong><span>No sales-to-junior handoff</span><a href="#about">Learn who we are</a></div>
+    <div class="proof-item"><strong>US-aligned timezone</strong><span>CST with fluent English communication</span></div>
+    <div class="proof-item"><strong>Client-owned</strong><span>Built in your accounts, so the code, data, and docs stay yours</span></div>
   </div>
 </div>
 
@@ -623,117 +568,35 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
 
 <section id="challenges">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head center">
       <h2>Which problem sounds familiar?</h2>
       <p>Start with the business question. We will determine whether the answer is a spreadsheet, a model, or a larger data system.</p>
     </div>
-    <div class="pains">
-      <div class="pain">
-        <span class="x">×</span>
-        <p>Marketing, sales, and finance report different revenue numbers.</p>
+    <div class="pairs">
+      <div class="pair">
+        <div class="prob">Marketing, sales, and finance report different revenue numbers.</div>
+        <div class="pair-arrow" aria-hidden="true">→</div>
+        <div class="sol"><span>Create a single source of truth</span><span class="dur">2 months</span></div>
       </div>
-      <div class="pain">
-        <span class="x">×</span>
-        <p>You can't see which channels or referrals turn into signed contracts.</p>
+      <div class="pair">
+        <div class="prob">You can't iterate on experiments or campaigns and don't know what works.</div>
+        <div class="pair-arrow" aria-hidden="true">→</div>
+        <div class="sol"><span>Build a pipeline and dashboards to launch and monitor them</span><span class="dur">1 month</span></div>
       </div>
-      <div class="pain">
-        <span class="x">×</span>
-        <p>Your attribution lives in a black box, or a spreadsheet only one person understands.</p>
+      <div class="pair">
+        <div class="prob">You haven't built a robust attribution model for your channels.</div>
+        <div class="pair-arrow" aria-hidden="true">→</div>
+        <a class="sol" data-event="attribution_landing_click" href="/marketing-attribution-consulting"><span>Audit your tracking, then build an attribution model that ties every channel to revenue →</span><span class="dur">1 month</span></a>
       </div>
-      <div class="pain">
-        <span class="x">×</span>
-        <p>Reporting breaks whenever a source, field, or owner changes.</p>
+      <div class="pair">
+        <div class="prob">You haven't implemented AI.</div>
+        <div class="pair-arrow" aria-hidden="true">→</div>
+        <div class="sol"><span>We prepare your data so you can leverage AI on your metrics.</span><span class="dur">3 months</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Marketing attribution, data infrastructure &amp; analytics consulting</h2>
-      <p>We start with the decision your team cannot answer, then build only the infrastructure needed to answer it reliably.</p>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <span class="tag">Attribution</span>
-        <h3>Marketing attribution consulting</h3>
-        <p>Multi-touch attribution built on your own data, not a black box. Understand which channels, campaigns, and touchpoints actually drive revenue, and reallocate spend with confidence.</p>
-        <a data-event="attribution_landing_click" href="/marketing-attribution-consulting">Explore attribution consulting →</a>
-      </div>
-      <div class="card">
-        <span class="tag">Infrastructure</span>
-        <h3>Data warehouse &amp; pipelines</h3>
-        <p>Snowflake or BigQuery warehouse, dbt transformation layer, automated ingestion, and QA checks. A modern data stack set up right the first time, documented so your team owns it.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Analytics</span>
-        <h3>Dashboards &amp; decision support</h3>
-        <p>Hex, Looker, or Tableau dashboards designed around the decisions your team makes weekly, not vanity metrics. Includes training so adoption actually sticks.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="fit">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Is the Blueprint the right starting point?</h2>
-      <p>It is designed for consequential reporting problems, not for selling you the most complicated technology.</p>
-    </div>
-    <div class="fit-grid">
-      <div class="fit-panel">
-        <h3>A strong fit when…</h3>
-        <ul class="fit-list yes">
-          <li>An important revenue or reporting question remains unanswered.</li>
-          <li>Marketing, CRM, product, billing, or finance reports disagree.</li>
-          <li>Weekly reporting requires fragile exports, manual cleanup, or one indispensable person.</li>
-          <li>You need an independent recommendation before investing in infrastructure or hiring internally.</li>
-          <li>You want a solution your team can inspect, operate, and own.</li>
-        </ul>
-        <div class="principle">
-          We recommend the smallest system that reliably solves the problem.
-          <span>If a well-designed Google Sheet is the right answer, we will say so. Complexity is not the product; a dependable decision is.</span>
-        </div>
-      </div>
-      <div class="fit-panel">
-        <h3>Probably not the right fit when…</h3>
-        <ul class="fit-list no">
-          <li>You need an agency to manage advertising campaigns, SEO, or media buying.</li>
-          <li>You only want extra hands following an already-complete technical specification.</li>
-          <li>No decision-maker or system owner can participate in the assessment.</li>
-          <li>The relevant systems, reports, or business definitions cannot be made available.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="blueprint">
-  <div class="wrap">
-    <div class="blueprint">
-      <div class="blueprint-copy">
-        <div class="eyebrow">The starting point</div>
-        <h2>Your Revenue Data Blueprint</h2>
-        <p>A focused assessment that shows what is broken, what should change, and what it will take to build. You keep the complete blueprint whether or not you hire us for the implementation.</p>
-        <div class="blueprint-price">$2,000 fixed</div>
-        <div class="blueprint-time">DELIVERED IN FIVE BUSINESS DAYS</div>
-        <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">See if it fits</a>
-        <a class="btn ghost" data-event="blueprint_examples_click" href="/sample-blueprint">View two fictional examples</a>
-        <p class="sample-note">Compare a B2B SaaS attribution Blueprint with a professional-services example that recommends HubSpot and Google Sheets instead of a warehouse.</p>
-      </div>
-      <div>
-        <h3>What you receive</h3>
-        <ul class="deliverables">
-          <li>Business-question and stakeholder map</li>
-          <li>Source, metric, and reporting inventory</li>
-          <li>Data-quality and pipeline risk assessment</li>
-          <li>Attribution and reporting gap analysis</li>
-          <li>Recommended target architecture</li>
-          <li>Prioritized 30/60/90-day roadmap</li>
-          <li>Recorded findings presentation</li>
-          <li>Fixed-price build proposal, if there is a fit</li>
-        </ul>
+      <div class="pair">
+        <div class="prob">You need additional analytics firepower.</div>
+        <div class="pair-arrow" aria-hidden="true">→</div>
+        <div class="sol"><span>Hire senior talent that integrates quickly to speed up your analytics projects</span><span class="dur">As long as needed</span></div>
       </div>
     </div>
   </div>
@@ -741,111 +604,108 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
 
 <section id="process">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head center">
       <h2>How we work</h2>
-      <p>One clear path from diagnosis to handoff, with an agreed scope, visible progress, and no dependency on us afterward.</p>
+      <p>From diagnosis to a no-dependency handoff, with an agreed scope, clear communication, and visible progress throughout.</p>
     </div>
     <div class="steps">
       <div class="step">
         <h3>Fit call</h3>
-        <p>In 20 minutes, we determine whether the Blueprint fits the problem. No system access or preparation is required.</p>
+        <p>In 30 minutes, we determine which projects solve your problems. No system access or preparation is required.</p>
       </div>
       <div class="step">
         <h3>Kickoff</h3>
-        <p>We agree on the decision, stakeholders, sources, minimum access, and delivery boundaries before the five-day clock starts.</p>
+        <p>We agree on the decision, stakeholders, sources, minimum access, delivery boundaries, and length of the engagement.</p>
       </div>
       <div class="step">
-        <h3>Assessment</h3>
-        <p>We map sources, definitions, reporting gaps, and technical risks, then design the smallest reliable path forward.</p>
+        <h3>Engagement</h3>
+        <p>We audit your reporting, map sources, definitions, gaps, and technical risks, then design and build the solutions into your analytics pipeline.</p>
       </div>
       <div class="step">
-        <h3>Findings</h3>
-        <p>You receive the complete Blueprint and a recorded presentation, including the roadmap and fixed build proposal.</p>
-      </div>
-      <div class="step">
-        <h3>Your decision</h3>
-        <p>Implement internally, use another team, or hire us. If we build it, the $2,000 Blueprint fee is credited in full.</p>
+        <h3>Completion</h3>
+        <p>Once the solution is implemented, we present it to the relevant stakeholders and hand over documentation on how it works.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="risk">
+<section id="payment">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>How we reduce project risk</h2>
-      <p>Clear commercial terms, direct senior access, secure working practices, and no lock-in.</p>
+    <div class="sec-head center">
+      <h2>How you can pay us</h2>
+      <p>Invoices are in USD. Use whichever option suits your finance team.</p>
     </div>
-    <div class="cards two">
-      <div class="card">
-        <span class="tag">Pricing</span>
-        <h3>Fixed price, credited forward</h3>
-        <p>The five-day Revenue Data Blueprint is $2,000 and credited in full toward the build if you move forward. You receive a fixed build price before committing to implementation.</p>
+    <div class="pay-grid">
+      <div class="pay">
+        <div class="pay-mark"><img class="veem" src="/logo-veem.webp" alt="Veem" width="93" height="20"></div>
+        <p>Pay our invoices online through Veem.</p>
       </div>
-      <div class="card">
-        <span class="tag">Access</span>
-        <h3>Both founders, no hand-offs</h3>
-        <p>No account managers, no rotating junior staff. You work directly with the two people who scoped the project.</p>
+      <div class="pay">
+        <div class="pay-mark"><svg class="deel" viewBox="0 0 78 27" role="img" aria-label="Deel"><path d="M32.9309 26.3952C30.9274 26.3952 29.1412 26.009 27.5722 25.2366C26.0032 24.4642 24.7601 23.3417 23.8428 21.8693C22.9497 20.3727 22.5031 18.5986 22.5031 16.5468C22.5031 14.3985 22.9376 12.5036 23.8066 10.8622C24.6756 9.22083 25.8825 7.95357 27.4274 7.06045C28.9963 6.1432 30.7946 5.68457 32.8223 5.68457C34.9223 5.68457 36.6844 6.1432 38.1086 7.06045C39.5327 7.95357 40.5948 9.24497 41.2948 10.9347C42.019 12.6243 42.369 14.6278 42.3448 16.9451H24.4945V13.5778H39.5568L37.4206 15.1709C37.4206 13.9881 37.2516 12.9502 36.9137 12.0571C36.5999 11.164 36.093 10.4519 35.393 9.92084C34.7171 9.3898 33.8602 9.12428 32.8223 9.12428C31.7602 9.12428 30.8308 9.41394 30.0343 9.99326C29.2377 10.5726 28.6222 11.4174 28.1877 12.5278C27.7532 13.6381 27.536 14.9416 27.536 16.4382C27.536 17.7658 27.7653 18.9124 28.2239 19.8779C28.7067 20.8434 29.3584 21.5796 30.1791 22.0865C31.024 22.5693 31.9533 22.8107 32.9671 22.8107C34.3671 22.8107 35.5258 22.4366 36.443 21.6883C37.3844 20.9158 38.0723 19.9503 38.5068 18.7917L42.5983 21.2538C41.4396 22.9917 40.0275 24.2831 38.362 25.128C36.7206 25.9728 34.9102 26.3952 32.9309 26.3952Z"/><path d="M54.2042 26.3952C52.2007 26.3952 50.4145 26.009 48.8455 25.2366C47.2765 24.4642 46.0334 23.3417 45.1161 21.8693C44.223 20.3727 43.7764 18.5986 43.7764 16.5468C43.7764 14.3985 44.2109 12.5036 45.0799 10.8622C45.9489 9.22083 47.1558 7.95357 48.7006 7.06045C50.2696 6.1432 52.0679 5.68457 54.0956 5.68457C56.1956 5.68457 57.9577 6.1432 59.3818 7.06045C60.806 7.95357 61.8681 9.24497 62.5681 10.9347C63.2922 12.6243 63.6423 14.6278 63.6181 16.9451H45.7678V13.5778H60.8301L58.6939 15.1709C58.6939 13.9881 58.5249 12.9502 58.187 12.0571C57.8732 11.164 57.3663 10.4519 56.6663 9.92084C55.9904 9.3898 55.1335 9.12428 54.0956 9.12428C53.0335 9.12428 52.1041 9.41394 51.3076 9.99326C50.511 10.5726 49.8955 11.4174 49.461 12.5278C49.0265 13.6381 48.8093 14.9416 48.8093 16.4382C48.8093 17.7658 49.0386 18.9124 49.4972 19.8779C49.98 20.8434 50.6317 21.5796 51.4524 22.0865C52.2972 22.5693 53.2266 22.8107 54.2404 22.8107C55.6404 22.8107 56.799 22.4366 57.7163 21.6883C58.6577 20.9158 59.3456 19.9503 59.7801 18.7917L63.8716 21.2538C62.7129 22.9917 61.3008 24.2831 59.6353 25.128C57.9939 25.9728 56.1835 26.3952 54.2042 26.3952Z"/><path d="M65.2308 0H70.0826V21.1814C70.0826 22.8952 70.167 24.4642 70.336 25.8883H65.2308V0Z"/><path d="M0 16.0536C0 8.88282 4.57742 5.69628 9.59667 5.69628C14.1776 5.69628 16.1093 8.60687 16.1093 8.60687V0.00960845H21.0708V21.1967C21.0708 22.9359 21.1306 24.5052 21.252 25.9046H16.1109V23.5265C16.1109 23.5265 14.1423 26.411 9.59829 26.411C4.75405 26.411 0 23.6312 0 16.0536ZM10.8639 22.604C14.3778 22.604 16.6497 19.9295 16.6497 16.0536C16.6497 12.0422 14.3762 9.5032 10.8639 9.5032C7.35158 9.5032 5.16209 11.9168 5.16209 16.0536C5.16209 20.1904 7.4438 22.604 10.8639 22.604Z"/><path d="M73.2188 21.2539H77.9981V25.8885H73.2188V21.2539Z"/></svg></div>
+        <p>Contract and pay us through Deel.</p>
       </div>
-      <div class="card">
-        <span class="tag">Security</span>
-        <h3>Minimum access, client-owned systems</h3>
-        <p>We can sign an NDA and DPA before access begins. We request only the access needed, work in infrastructure you control, and remove our access at handoff.</p>
+      <div class="pay">
+        <div class="pay-mark"><svg class="upwork" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>Upwork</div>
+        <p>Hire and pay us through Upwork.</p>
       </div>
-      <div class="card">
-        <span class="tag">Ownership</span>
-        <h3>You own everything, no lock-in</h3>
-        <p>The warehouse, the models, the documentation: all yours. If you want to walk away after handoff, you can.</p>
+      <div class="pay">
+        <div class="pay-mark"><svg class="paypal" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg>PayPal</div>
+        <p>Pay through PayPal Goods and Services.</p>
+      </div>
+      <div class="pay">
+        <div class="pay-mark"><svg class="bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L12 4 3 10z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>International transfer</div>
+        <p>Wire USD straight to our bank account.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section id="about">
-  <div class="wrap about-grid">
+  <div class="wrap">
     <div class="about">
       <h2>About</h2>
-      <p>Prime Analytics is a founder-led revenue data consulting firm specializing in marketing attribution consulting, modern data infrastructure, and revenue reporting. We combine engineering, measurement, and decision-facing analytics so clients do not have to coordinate separate specialists for the warehouse, models, and reporting layer.</p>
-      <p>Both founders remain hands-on from the first conversation through handoff. We work remotely from Honduras in US core hours, with fluent English communication and documentation.</p>
+      <p>Prime Analytics is two senior analysts with experience at both private and publicly traded companies, in industries including online talent marketplaces, telehealth, direct-to-consumer and wholesale retail, mobile shopping apps, customer-experience outsourcing, hospitality software, and banking.</p>
+      <p>Working with us means two senior analysts solving and speeding up your data projects, for the price of one.</p>
       <div class="founders">
         <article class="founder">
+          <img src="/founder-eduardo.webp" alt="Eduardo Chacón" width="112" height="112" loading="lazy">
           <h3>Eduardo Chacón</h3>
-          <div class="role">ATTRIBUTION &amp; ANALYTICS</div>
-          <p>Builds marketing attribution and predictive models, sales and e-commerce reporting, and the data-collection pipelines behind them.</p>
+          <div class="role">SENIOR DATA SCIENTIST</div>
+          <p>Eight years turning multi-source data into decisions for DTC, wholesale, telehealth, and mobile-app businesses. Built the sales attribution behind commissions for an 80-agent contact center, multi-channel paid attribution for a telehealth brand, churn and ARIMA forecasting models, and an LLM sentiment pipeline in BigQuery. Previously built a Business Intelligence department from scratch and led 30+ analysts.</p>
           <a href="https://www.linkedin.com/in/eduardo-chacon/" target="_blank" rel="noopener">View LinkedIn</a>
         </article>
         <article class="founder">
+          <img src="/founder-jose.webp" alt="Jose Bardales" width="112" height="112" loading="lazy">
           <h3>Jose Bardales</h3>
-          <div class="role">DATA &amp; PRODUCT</div>
-          <p>Builds data infrastructure and product analytics for US SaaS teams, including Snowflake, dbt, and Hex implementations.</p>
-          <a href="https://josefbardales.github.io" target="_blank" rel="noopener">View profile</a>
+          <div class="role">ANALYTICS ENGINEER</div>
+          <p>Five-plus years in product and marketplace analytics. At a publicly traded talent marketplace, designed the Snowflake data foundation for its AI product, built ML pipelines to measure A/B tests on search and recommendations, and led analytics for a partner program that drove over $1M in freelancer earnings. Previously built executive Tableau dashboards at Shopkick and BI infrastructure at Banco Atlántida.</p>
+          <a href="https://www.linkedin.com/in/josefbardales/" target="_blank" rel="noopener">View LinkedIn</a>
         </article>
       </div>
     </div>
-    <div>
-      <div class="fact"><span class="k">BASED_IN</span><span class="v">Honduras (CST, overlaps all US time zones)</span></div>
-      <div class="fact"><span class="k">CLIENTS</span><span class="v">US SaaS, e-commerce, and services companies</span></div>
-      <div class="fact"><span class="k">BILLING</span><span class="v">USD, fixed price per engagement</span></div>
-      <div class="fact"><span class="k">EDUARDO</span><span class="v"><a href="https://www.linkedin.com/in/eduardo-chacon/" target="_blank" rel="noopener">linkedin.com/in/eduardo-chacon</a></span></div>
-      <div class="fact"><span class="k">JOSE</span><span class="v"><a href="https://josefbardales.github.io" target="_blank" rel="noopener">josefbardales.github.io</a></span></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="start-panel">
+      <h2>Need the whole package or not sure where to start?</h2>
+      <p>Tell us your situation, and we will figure out the details.</p>
+      <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Book a Consultation</a>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head center">
       <h2>Common questions</h2>
       <p>Everything you should know before getting started.</p>
     </div>
     <div class="faq">
       <details>
         <summary>What does a project actually cost?</summary>
-        <p>The Revenue Data Blueprint is a fixed $2,000 and is credited in full toward implementation if you hire us to build. It includes a focused assessment of the agreed business question and relevant systems, source inventory, data quality and reporting review, recommended architecture, prioritized roadmap, recorded findings presentation, and fixed-price implementation proposal. You keep the Blueprint whether or not we work together afterward.</p>
-      </details>
-      <details>
-        <summary>How long does an engagement take?</summary>
-        <p>The Revenue Data Blueprint is delivered within five business days of kickoff and receipt of the required access. If we move into implementation, we deliver work in weekly milestones so you can review progress as it happens. Total implementation time depends on the agreed scope.</p>
+        <p>Our rate is $45 an hour, and it covers both founders. Two senior analysts share your project across the week, so you get full-week coverage and two sets of eyes for the price of one.</p>
       </details>
       <details>
         <summary>Do you sign NDAs and handle our data securely?</summary>
@@ -856,12 +716,16 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
         <p>No. You own the warehouse, models, pipelines, dashboards, and documentation we build. Your team can operate everything independently after handoff. If you want continued support, enhancements, or new reporting initiatives, we're happy to stay involved, but you'll never be locked in.</p>
       </details>
       <details>
-        <summary>What happens if the Blueprint identifies a simple solution?</summary>
-        <p>We'll recommend the smallest solution that reliably answers your business question. If that means a spreadsheet, a dashboard, or a lightweight reporting process instead of a full data platform, that's exactly what we'll recommend. Our goal is dependable decision-making, not unnecessary complexity.</p>
-      </details>
-      <details>
         <summary>What tools do you use?</summary>
-        <p>We work with Snowflake or BigQuery for the warehouse, dbt for transformation, and Hex, Looker, or Tableau for reporting. Every recommendation is based on your business, existing systems, and internal capabilities, not a predefined technology stack.</p>
+        <ul class="faq-tools">
+          <li><strong>Warehousing and transformation:</strong> Snowflake, BigQuery, dbt, Dataform, and the Cube semantic layer, with Reverse ETL back into your tools.</li>
+          <li><strong>Code:</strong> SQL (BigQuery, PostgreSQL, MySQL, SQL Server), Python (pandas, NumPy, scikit-learn), Git and GitHub.</li>
+          <li><strong>Reporting and apps:</strong> Tableau, Power BI, Looker, Looker Studio, Hex, Streamlit on Google Cloud Run, Jupyter, Apache Zeppelin, Excel and Power Query, Google Sheets.</li>
+          <li><strong>Marketing and product data:</strong> Google Analytics, Google Search Console, Google Ads, Mixpanel, AppsFlyer, Salesforce, Shopify, Klaviyo, Braze, Five9, and Zendesk.</li>
+          <li><strong>AI:</strong> LLMs in BigQuery (Gemini), Hex Agent with context from your data, and AI-assisted development.</li>
+          <li><strong>Delivery:</strong> Jira, Confluence, Trello, Shortcut, and Slack, run as Agile or Scrum.</li>
+        </ul>
+        <p>Every recommendation is based on your business, existing systems, and internal capabilities, not a predefined technology stack.</p>
       </details>
       <details>
         <summary>Do you manage advertising campaigns?</summary>
@@ -875,22 +739,6 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
         <summary>Will anyone outside the two founders work on our project?</summary>
         <p>Not without telling you first. If a project would benefit from a specialist, we explain who they are, why they are needed, and what access they would receive before involving them.</p>
       </details>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <h2>Bring us the reporting question nobody trusts</h2>
-      <p>In a 20-minute conversation, we'll determine whether the Revenue Data Blueprint is the right next step and explain exactly what comes after. No preparation or commitment required.</p>
-      <div class="reassurance" aria-label="Call expectations">
-        <span>Speak directly with a founder</span>
-        <span>No preparation</span>
-        <span>No obligation</span>
-      </div>
-      <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">See If the Blueprint Fits</a>
-      <div class="mono">or email <a data-event="email_click" href="mailto:hello@primeanalytics.ai">hello@primeanalytics.ai</a> · We respond within one business day</div>
     </div>
   </div>
 </section>
