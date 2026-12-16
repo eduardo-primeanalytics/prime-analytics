@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Revenue Data Consulting & Attribution | Prime Analytics</title>
-<meta name="description" content="Founder-led revenue data consulting for marketing attribution, trusted reporting, and practical data infrastructure. Start with a fixed-price Blueprint.">
+<meta name="description" content="Two senior analysts connect your marketing, sales, and product data, then build attribution, pipelines, and reporting. Start with a one-week, $2,000 Revenue Data Blueprint.">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://primeanalytics.ai/">
 <meta property="og:title" content="Revenue Data Consulting & Attribution | Prime Analytics">
-<meta property="og:description" content="Connect marketing, sales, product, and revenue data. Start with a fixed-price Revenue Data Blueprint delivered in five business days.">
+<meta property="og:description" content="Connect your marketing, sales, and product data. Start with a one-week, $2,000 Revenue Data Blueprint, or book a free 30-minute consultation.">
 <meta property="og:image" content="https://primeanalytics.ai/og-image.png">
 <meta property="og:image:alt" content="Prime Analytics: revenue attribution and data infrastructure">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Revenue Data Consulting & Attribution | Prime Analytics">
-<meta name="twitter:description" content="Connect marketing, sales, product, and revenue data. Start with a fixed-price Revenue Data Blueprint delivered in five business days.">
+<meta name="twitter:description" content="Connect your marketing, sales, and product data. Start with a one-week, $2,000 Revenue Data Blueprint, or book a free 30-minute consultation.">
 <meta name="twitter:image" content="https://primeanalytics.ai/og-image.png">
 <meta name="twitter:image:alt" content="Prime Analytics: revenue attribution and data infrastructure">
 
@@ -35,7 +35,7 @@
   "description": "Revenue attribution, data infrastructure, and decision-support reporting for growing US companies.",
   "email": "hello@primeanalytics.ai",
   "image": "https://primeanalytics.ai/og-image.png",
-  "priceRange": "$45 per hour",
+  "priceRange": "$2,000 to $24,000 per project, or $50 per hour",
   "areaServed": "US",
   "founder": [
     { "@type": "Person", "name": "Eduardo Chacón", "sameAs": "https://www.linkedin.com/in/eduardo-chacon/" },
@@ -52,7 +52,7 @@
     {
       "@type": "Question",
       "name": "What does a project actually cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Our rate is $45 an hour, and it covers both founders. Two senior analysts share your project across the week, so you get full-week coverage and two sets of eyes for the price of one." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Projects are billed at $8,000 a month, and that covers both founders: two senior analysts working on your project, for the price of one. Each project above shows its length and total price. If you are not sure where to start, the Revenue Data Blueprint is a one-week diagnostic for $2,000. If you need extra analytics capacity instead, we bill $50 an hour for as long as you need us." }
     },
     {
       "@type": "Question",
@@ -210,13 +210,14 @@ h2{font-family:'Bitter',serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem)
 .sec-head p{color:var(--muted)}
 
 /* ---------- Start ("not sure where to start?" CTA) ---------- */
-#start{padding-top:0}
 .start-panel{
   max-width:860px;margin:0 auto;text-align:center;
   background:var(--card);border:1px solid var(--line);border-radius:16px;
   padding:44px 32px;box-shadow:0 12px 32px rgba(22,40,60,.07);
 }
+.start-panel h2{text-wrap:balance}
 .start-panel p{color:var(--muted);margin-bottom:26px}
+.start-panel p.start-email{margin:18px 0 0;font-size:.9rem}
 
 /* ---------- Challenges: problem pill -> solution pill ---------- */
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
@@ -230,9 +231,11 @@ h2{font-family:'Bitter',serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem)
 }
 a.sol:hover{background:#116B33}
 .sol .dur{
-  flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;
-  background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;white-space:nowrap;
+  flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:1px;
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:500;line-height:1.3;
+  background:rgba(255,255,255,.16);border-radius:12px;padding:6px 12px;white-space:nowrap;
 }
+.sol .dur b{font-size:.9rem;font-weight:600}
 .pair-arrow{text-align:center;color:var(--cobalt);font-size:1.3rem;font-weight:600}
 
 /* ---------- Payment options ----------
@@ -291,6 +294,15 @@ a.sol:hover{background:#116B33}
   font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:500;color:var(--cobalt);
   background:rgba(36,86,199,.08);border:1px solid rgba(36,86,199,.22);border-radius:999px;padding:2px 9px;
 }
+.assurances{
+  list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;
+  max-width:980px;margin:26px auto 0;padding:0;
+}
+.assurances li{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:.88rem;color:var(--ink);
+}
+.assurances li::before{content:'✓';color:var(--good);font-weight:700;margin-right:8px}
 .step p{font-size:.93rem;color:var(--muted)}
 
 /* ---------- Tech stack marquee ---------- */
@@ -358,8 +370,7 @@ a.sol:hover{background:#116B33}
   width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;
   margin:0 auto 16px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);
 }
-.founder h3{font-size:1.06rem;margin-bottom:2px}
-.founder .role{font-family:'IBM Plex Mono',monospace;color:var(--cobalt);font-size:.75rem;margin-bottom:12px}
+.founder h3{font-size:1.06rem;margin-bottom:10px}
 .founder p{font-size:.9rem;color:var(--muted);margin-bottom:12px}
 
 footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
@@ -425,7 +436,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
       <a href="#challenges">What we do</a>
       <a href="#process">How we work</a>
       <a href="#about">About</a>
-      <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Discuss your data</a>
+      <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Find out how you can use your data</a>
     </div>
   </div>
 </nav>
@@ -439,7 +450,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
       <p class="lede">We connect all your marketing, sales, and product data to create the perfect environment for decision-making.</p>
       <div class="hero-ctas">
         <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Book a Consultation</a>
-        <a class="btn ghost" href="#challenges">Browse our Data Projects</a>
+        <a class="btn ghost" href="#challenges">See what we solve</a>
       </div>
       <p class="cta-note">30 minutes · No preparation required · Free of charge</p>
     </div>
@@ -574,29 +585,34 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
     </div>
     <div class="pairs">
       <div class="pair">
+        <div class="prob">You know your data has problems, but not which ones to fix first.</div>
+        <div class="pair-arrow" aria-hidden="true">→</div>
+        <a class="sol" data-event="blueprint_examples_click" href="/sample-blueprint"><span>Get a Revenue Data Blueprint: a one-week audit of your data and reporting, with a prioritized plan. See an example →</span><span class="dur"><b>$2,000</b>1 week</span></a>
+      </div>
+      <div class="pair">
         <div class="prob">Marketing, sales, and finance report different revenue numbers.</div>
         <div class="pair-arrow" aria-hidden="true">→</div>
-        <div class="sol"><span>Create a single source of truth</span><span class="dur">2 months</span></div>
+        <div class="sol"><span>Create a single source of truth</span><span class="dur"><b>$16,000</b>2 months</span></div>
       </div>
       <div class="pair">
         <div class="prob">You can't iterate on experiments or campaigns and don't know what works.</div>
         <div class="pair-arrow" aria-hidden="true">→</div>
-        <div class="sol"><span>Build a pipeline and dashboards to launch and monitor them</span><span class="dur">1 month</span></div>
+        <div class="sol"><span>Build a pipeline and dashboards to launch and monitor them</span><span class="dur"><b>$8,000</b>1 month</span></div>
       </div>
       <div class="pair">
         <div class="prob">You haven't built a robust attribution model for your channels.</div>
         <div class="pair-arrow" aria-hidden="true">→</div>
-        <a class="sol" data-event="attribution_landing_click" href="/marketing-attribution-consulting"><span>Audit your tracking, then build an attribution model that ties every channel to revenue →</span><span class="dur">1 month</span></a>
+        <a class="sol" data-event="attribution_landing_click" href="/marketing-attribution-consulting"><span>Audit your tracking, then build an attribution model that ties every channel to revenue →</span><span class="dur"><b>$8,000</b>1 month</span></a>
       </div>
       <div class="pair">
         <div class="prob">You haven't implemented AI.</div>
         <div class="pair-arrow" aria-hidden="true">→</div>
-        <div class="sol"><span>We prepare your data so you can leverage AI on your metrics.</span><span class="dur">3 months</span></div>
+        <div class="sol"><span>Prepare your data so you can use AI on your metrics</span><span class="dur"><b>$24,000</b>3 months</span></div>
       </div>
       <div class="pair">
         <div class="prob">You need additional analytics firepower.</div>
         <div class="pair-arrow" aria-hidden="true">→</div>
-        <div class="sol"><span>Hire senior talent that integrates quickly to speed up your analytics projects</span><span class="dur">As long as needed</span></div>
+        <div class="sol"><span>Hire senior talent that integrates quickly to speed up your analytics projects</span><span class="dur"><b>$50/hour</b>As long as needed</span></div>
       </div>
     </div>
   </div>
@@ -626,6 +642,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
         <p>Once the solution is implemented, we present it to the relevant stakeholders and hand over documentation on how it works.</p>
       </div>
     </div>
+    <ul class="assurances" aria-label="How we protect your data and your budget">
+      <li>NDA and DPA signed before we touch your data</li>
+      <li>Only the access we need, removed at handoff</li>
+      <li>Built in your accounts, with no lock-in</li>
+      <li>The smallest system that works, even if that is a spreadsheet</li>
+    </ul>
   </div>
 </section>
 
@@ -670,28 +692,16 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
         <article class="founder">
           <img src="/founder-eduardo.webp" alt="Eduardo Chacón" width="112" height="112" loading="lazy">
           <h3>Eduardo Chacón</h3>
-          <div class="role">SENIOR DATA SCIENTIST</div>
           <p>Eight years turning multi-source data into decisions for DTC, wholesale, telehealth, and mobile-app businesses. Built the sales attribution behind commissions for an 80-agent contact center, multi-channel paid attribution for a telehealth brand, churn and ARIMA forecasting models, and an LLM sentiment pipeline in BigQuery. Previously built a Business Intelligence department from scratch and led 30+ analysts.</p>
           <a href="https://www.linkedin.com/in/eduardo-chacon/" target="_blank" rel="noopener">View LinkedIn</a>
         </article>
         <article class="founder">
           <img src="/founder-jose.webp" alt="Jose Bardales" width="112" height="112" loading="lazy">
           <h3>Jose Bardales</h3>
-          <div class="role">ANALYTICS ENGINEER</div>
           <p>Five-plus years in product and marketplace analytics. At a publicly traded talent marketplace, designed the Snowflake data foundation for its AI product, built ML pipelines to measure A/B tests on search and recommendations, and led analytics for a partner program that drove over $1M in freelancer earnings. Previously built executive Tableau dashboards at Shopkick and BI infrastructure at Banco Atlántida.</p>
           <a href="https://www.linkedin.com/in/josefbardales/" target="_blank" rel="noopener">View LinkedIn</a>
         </article>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="start">
-  <div class="wrap">
-    <div class="start-panel">
-      <h2>Need the whole package or not sure where to start?</h2>
-      <p>Tell us your situation, and we will figure out the details.</p>
-      <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Book a Consultation</a>
     </div>
   </div>
 </section>
@@ -705,7 +715,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
     <div class="faq">
       <details>
         <summary>What does a project actually cost?</summary>
-        <p>Our rate is $45 an hour, and it covers both founders. Two senior analysts share your project across the week, so you get full-week coverage and two sets of eyes for the price of one.</p>
+        <p>Projects are billed at $8,000 a month, and that covers both founders: two senior analysts working on your project, for the price of one. Each project above shows its length and total price. If you are not sure where to start, the Revenue Data Blueprint is a one-week diagnostic for $2,000. If you need extra analytics capacity instead, we bill $50 an hour for as long as you need us.</p>
       </details>
       <details>
         <summary>Do you sign NDAs and handle our data securely?</summary>
@@ -739,6 +749,17 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
         <summary>Will anyone outside the two founders work on our project?</summary>
         <p>Not without telling you first. If a project would benefit from a specialist, we explain who they are, why they are needed, and what access they would receive before involving them.</p>
       </details>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="start-panel">
+      <h2>Don't know where to start or need the whole package?</h2>
+      <p>Tell us your situation, and we will figure out the details.</p>
+      <a class="btn" data-event="calendly_click" href="https://calendly.com/eduardo-primeanalytics/20min" target="_blank" rel="noopener">Book a Consultation</a>
+      <p class="start-email">You can also email us at <a data-event="email_click" href="mailto:hello@primeanalytics.ai">hello@primeanalytics.ai</a></p>
     </div>
   </div>
 </section>

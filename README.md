@@ -49,7 +49,7 @@ python3 -m http.server 8000 --directory website
 
 ## Site sections (in order)
 
-Nav → Hero → **Pipeline schematic** → proof strip → **Tool stack marquee** → **Challenges (problem → solution)** → How We Work → **Payment options** → About/founders → **"Not sure where to start?" CTA** → **FAQ** → Footer.
+Nav → Hero → **Pipeline schematic** → proof strip → **Tool stack marquee** → **Challenges (problem → priced project)** → How We Work (with reassurance points) → **Payment options** → About/founders → **FAQ** → **"Don't know where to start?" CTA** → Footer.
 
 The hero is a single centered column of text with no eyebrow line above the H1. It used to be a two-column grid with an SVG schematic beside it; that schematic now sits full width below the hero, which is what lets the H1 run to `clamp(2.6rem, 6.6vw, 4.6rem)`. The H1 has a deliberate `<br>` so it reads as two lines, "Target the right problems," / "Find the best solutions."
 
@@ -81,13 +81,13 @@ The Services cards ("Marketing attribution, data infrastructure & analytics cons
 - **The homepage link to `/marketing-attribution-consulting`.** That page is the site's focused SEO entry page and needs an internal link from the homepage. The attribution solution pill is now that link (`a.sol`, same `attribution_landing_click` event). Keep a link to the page somewhere on the homepage if that pill changes.
 - **The "smallest system that reliably solves the problem / we will say if a Google Sheet is enough" principle box.** The challenges subtitle still says the answer may be a spreadsheet, but the longer statement is gone.
 
-Nav "What we do" and the hero's "Browse our Data Projects" button now point at `#challenges`, since `#services` no longer exists. The replacement section `#start` (moved below About in December 2026, with no top padding so it sits close to the founder cards) is a centered panel: "Need the whole package or not sure where to start?", one line of copy, and a Book a Consultation button.
+Nav "What we do" and the hero's "See what we solve" button point at `#challenges`, since `#services` no longer exists. The nav button reads "Find out how you can use your data". The `#start` panel ("Don't know where to start or need the whole package?") is the last section on the page, after the FAQ, with a Book a Consultation button and the `hello@primeanalytics.ai` email link (`email_click` event) under it.
 
 ### Blueprint, risk reduction and How we work (December 2026)
 
 The **Revenue Data Blueprint** section ($2,000 fixed, five business days, deliverables list, link to `/sample-blueprint`) and the **How we reduce project risk** cards were removed from the homepage by owner decision, along with the nav's "Blueprint" link. The site is moving from a single fixed-price entry offer to the problem → project pairs in Challenges, each with its own duration.
 
-Not yet reconciled with that change, and still describing the Blueprint as the offer: the meta, Open Graph and Twitter descriptions, the `priceRange` and FAQ structured data, the visible FAQ answers, the Contact button ("See If the Blueprint Fits"), and the `/sample-blueprint` pages, which are now reachable only from the sitemap. The removed risk cards also carried the NDA/DPA, minimum-access and no-lock-in promises; the FAQ still covers NDAs and DPAs.
+**Reconciled since (December 2026):** the Blueprint came back as the one-week, $2,000 diagnostic (see Pricing below), so the meta, Open Graph and Twitter descriptions, `priceRange`, and the FAQ now describe it that way. The diagnostic pill links to `/sample-blueprint`, which gives the fictional examples a homepage link again. Their "Delivery window" now says one week, and every "See If the Blueprint Fits" button across the site reads "Book a Consultation". The removed risk cards' promises (NDA/DPA, minimum access removed at handoff, no lock-in, the smallest system that works) are back as a row of check-mark pills under How we work.
 
 How we work is now four numbered pills (Fit call → Kickoff → Engagement → Completion) instead of five steps; "Your decision", which was about the Blueprint fee credit, is gone.
 
@@ -103,10 +103,10 @@ How we work is now four numbered pills (Fit call → Kickoff → Engagement → 
 
 ### About, FAQ and pricing (December 2026)
 
-- **About** is written from the two founders' CVs: two senior analysts, private and publicly traded companies, and the industries they have worked in, with the pitch "two senior analysts ... for the price of one." The founder cards are titled Senior Data Scientist (Eduardo) and Analytics Engineer (Jose). Both CVs and LinkedIn profiles say "Senior Data Analyst", so keep the profiles in step or a prospect who clicks through sees a different title. Jose's current employer is described ("a publicly traded talent marketplace") rather than named.
-- **Pricing is now $45 an hour, covering both founders.** The FAQ cost answer and the `priceRange` in the ProfessionalService structured data say so.
+- **About** is written from the two founders' CVs: two senior analysts, private and publicly traded companies, and the industries they have worked in, with the pitch "two senior analysts ... for the price of one." The founder cards have no job titles: the titles tried (Senior Data Scientist, Analytics Engineer) did not match the founders' LinkedIn profiles. Jose's current employer is described ("a publicly traded talent marketplace") rather than named.
+- **Pricing (December 2026, owner decision):** projects are $8,000 a month for both founders; staff augmentation ("additional analytics firepower") is $50 an hour; the Revenue Data Blueprint diagnostic is $2,000 for one week. Each green solution pill shows its total and length ($2,000 / 1 week, $16,000 / 2 months, $8,000 / 1 month twice, $24,000 / 3 months, $50/hour / as long as needed). The FAQ cost answer and `priceRange` say the same. If the monthly rate or a duration changes, update the pill badge, the FAQ answer in both the visible FAQ and the FAQPage JSON, and `priceRange` together. Not stated anywhere yet: how many hours a week the monthly rate buys.
 - **FAQ** is centered, has 7 questions (the engagement-length and "if the Blueprint finds a simple solution" questions were removed), and its `FAQPage` structured data was regenerated to match the visible questions word for word. The tools answer lists every tool in both CVs; on the page it is a bulleted list by category, in the structured data the same sentences run as one paragraph.
-- **The Contact section was removed.** It held the only on-page email address (`hello@primeanalytics.ai`, with the `email_click` event) and the "within one business day" response promise. The email remains only in the ProfessionalService structured data. Booking still works through every Book a Consultation button and the nav button.
+- **The Contact section was removed.** Its email address now sits under the final `#start` panel instead.
 - `/privacy` (linked from the NDA answer and the footer) works: Cloudflare's asset handling serves `privacy.html` at that path. It 404s under `python -m http.server`, which does not strip `.html`; that is a local-preview limitation only.
 
 Challenges and FAQ were added after benchmarking four competitor agency sites (datasolutions.com, datasolutionsagency.com, value10x.ai, proiq.com). The July 2026 launch audit then replaced the vague "guarantees" framing with explicit project-risk controls and turned the audit into a named, deliverable-based offer. See "Launch UX audit record" below.
@@ -120,7 +120,7 @@ This is the permanent record of the pre-launch UX review. It deliberately does n
 - [x] Repositioned the hero around one buyer problem: disconnected marketing, sales, product, and revenue data.
 - [x] Changed the primary outcome from generic "data services" to revenue reporting and attribution that decision-makers can trust.
 - [x] Kept the target broad enough for the current go-to-market ("growing US companies") without claiming specialization the company has not yet earned.
-- [x] Replaced generic "Book a call" language with the intent-based "Discuss your data." (December 2026: the hero buttons are now "Book a Consultation" and "Browse our Data Projects" by owner decision; the nav button still says "Discuss your data.")
+- [x] Replaced generic "Book a call" language with the intent-based "Discuss your data." (December 2026: the nav button is now "Find out how you can use your data"; the hero buttons are "Book a Consultation" and "See what we solve".)
 - [x] Added call expectations beside the CTA: 20 minutes, no preparation, direct founder access. (December 2026: the hero note now reads "30 minutes · No preparation required · Free of charge".)
 - [x] Replaced the weak "See what we do" secondary CTA with a link to the concrete paid starting offer.
 - [x] Named the entry offer **Revenue Data Blueprint**.
